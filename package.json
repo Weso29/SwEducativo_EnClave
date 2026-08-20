@@ -11,6 +11,7 @@
     "db:generate": "prisma generate",
     "db:reset": "prisma db push --skip-generate && npm run seed",
     "seed": "tsx --tsconfig tsconfig.seed.json prisma/seed.ts",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:all": "vitest run && playwright test",

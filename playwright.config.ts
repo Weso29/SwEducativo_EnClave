@@ -18,6 +18,9 @@ export default defineConfig({
     locale: "es-CO",
     timezoneId: "America/Bogota",
     trace: "retain-on-failure",
+    // globals.css desactiva el scroll suave bajo prefers-reduced-motion. Sin
+    // esto, la cabecera fija intercepta clics mientras la pagina se desplaza.
+    contextOptions: { reducedMotion: "reduce" },
   },
 
   projects: [

@@ -49,6 +49,7 @@ test.describe("QA visual - escritorio", () => {
   });
 
   test("recorrido autenticado", async ({ page }) => {
+    test.setTimeout(180_000);
     await ingresar(page);
 
     await page.goto("/panel");
@@ -116,6 +117,12 @@ test.describe("QA visual - escritorio", () => {
     await page.goto("/checkout/masterclass-proteccion-datos");
     await expect(page.getByText("Resumen de la orden")).toBeVisible();
     await capturar(page, "19-checkout-escritorio");
+
+    await page.goto("/checkout/confirmacion/ENC-20260706-4B1C7A");
+    await expect(
+      page.getByRole("heading", { name: "Matricula confirmada" }),
+    ).toBeVisible();
+    await capturar(page, "19b-confirmacion-escritorio");
   });
 
   test("administracion", async ({ page }) => {
@@ -152,5 +159,11 @@ test.describe("QA visual - movil", () => {
 
     await page.goto("/justic-ia");
     await capturar(page, "m07-justic-ia-movil");
+
+    await page.goto("/checkout/confirmacion/ENC-20260706-4B1C7A");
+    await expect(
+      page.getByRole("heading", { name: "Matricula confirmada" }),
+    ).toBeVisible();
+    await capturar(page, "m08-confirmacion-movil");
   });
 });

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { requerirUsuario } from "@/lib/auth/session";
 import { obtenerLms } from "@/lib/lms";
@@ -23,10 +23,12 @@ export default async function PaginaCheckout({
   });
   if (!programa || !programa.publicado) notFound();
 
+  // No se redirige cuando ya hay matricula: tras un pago exitoso la accion
+  // revalida esta ruta, y un redirect aqui sacaria al comprador de la pantalla
+  // de confirmacion antes de que pueda ver su referencia. El estado se pasa al
+  // formulario, que decide que mostrar.
   const lms = obtenerLms();
-  if (await lms.estaMatriculado(usuario.id, programa.id)) {
-    redirect(programa.curso ? `/curso/${slug}` : `/programas/${slug}`);
-  }
+  const yaMatriculado = await lms.estaMatriculado(usuario.id, programa.id);
 
   return (
     <>
@@ -49,6 +51,7 @@ export default async function PaginaCheckout({
           experto: programa.experto.nombre,
           tieneCurso: Boolean(programa.curso),
         }}
+        yaMatriculado={yaMatriculado}
         comprador={{
           nombre: `${usuario.nombre} ${usuario.apellido}`,
           email: usuario.email,

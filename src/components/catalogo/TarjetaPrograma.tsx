@@ -62,7 +62,10 @@ function Portada({ tono, tipo }: { tono: string; tipo: string }) {
 
 export function TarjetaPrograma({ programa }: { programa: ProgramaTarjeta }) {
   return (
-    <article className="superficie group flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[var(--shadow-elevada)]">
+    // `relative` es obligatorio: el enlace del titulo se estira con
+    // `after:absolute after:inset-0` y sin un ancestro posicionado ese overlay
+    // se resuelve contra el viewport, tapando el resto de la pagina.
+    <article className="superficie group relative flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[var(--shadow-elevada)]">
       <Portada tono={programa.imagenTono} tipo={programa.tipo} />
 
       <div className="flex flex-1 flex-col p-5">

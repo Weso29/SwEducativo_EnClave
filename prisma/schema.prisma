@@ -365,6 +365,9 @@ model Orden {
   user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   programa Programa @relation(fields: [programaId], references: [id], onDelete: Cascade)
 
+  // Una adquisicion por persona y programa. Ademas de reflejar la regla de
+  // negocio, hace idempotente el checkout frente a reintentos o doble envio.
+  @@unique([userId, programaId])
   @@index([userId])
 }
 

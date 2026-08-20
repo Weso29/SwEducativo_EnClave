@@ -1,19 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--fuente-sans",
-  display: "swap",
-});
-
-const display = Source_Serif_4({
-  subsets: ["latin"],
-  variable: "--fuente-display",
-  display: "swap",
-  weight: ["400", "600", "700"],
-});
 
 export const metadata: Metadata = {
   title: {
@@ -34,7 +20,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-CO" className={`${sans.variable} ${display.variable}`}>
+    <html lang="es-CO">
       <body>
         <a
           href="#contenido"

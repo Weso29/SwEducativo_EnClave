@@ -7,14 +7,11 @@ import type {
 /**
  * MoodleLmsProvider
  * ---------------------------------------------------------------------------
- * Adaptador sobre los Web Services REST de Moodle. Se activa con
- * LMS_PROVIDER=moodle + MOODLE_BASE_URL + MOODLE_WS_TOKEN, apuntando a la
- * instancia que levanta infra/docker-compose.yml.
+ * Esqueleto del adaptador sobre los Web Services REST de Moodle.
  *
- * Estado: cliente HTTP y mapeo de curso implementados; la escritura de
- * finalizacion queda pendiente de validar contra una instancia real, por lo
- * que el prototipo corre con LocalLmsProvider (ver docs/ARCHITECTURE.md y la
- * deuda P2 en docs/PROTOTYPE_STATUS.md).
+ * Estado: integracion pendiente por dependencia de entorno. Existe el cliente
+ * HTTP base, pero los mapeos y operaciones del contrato no estan habilitados.
+ * El prototipo corre con LocalLmsProvider (ver docs/ARCHITECTURE.md).
  *
  * Funciones Moodle utilizadas:
  *   core_course_get_courses_by_field   -> localizar el curso por idnumber

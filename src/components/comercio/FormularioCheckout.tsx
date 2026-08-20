@@ -39,64 +39,37 @@ const INICIAL: EstadoCheckout = {};
 export function FormularioCheckout({
   programa,
   comprador,
+  yaMatriculado = false,
 }: {
   programa: Programa;
   comprador: { nombre: string; email: string };
+  yaMatriculado?: boolean;
 }) {
   const [estado, accion, pendiente] = useActionState(procesarCompra, INICIAL);
   const [metodo, setMetodo] = useState<"tarjeta-demo" | "pse-demo">("tarjeta-demo");
 
-  /* ------------------------------------------------------- Confirmacion */
-  if (estado.referencia) {
+  const destino = programa.tieneCurso
+    ? `/curso/${programa.slug}`
+    : `/programas/${programa.slug}`;
+
+  /* ------------------------------- Ya matriculado, sin compra en esta sesion */
+  if (yaMatriculado) {
     return (
       <div className="mx-auto max-w-xl">
         <Tarjeta className="p-8 text-center">
           <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-exito-50 text-exito-600">
             <IconoCheckCirculo className="size-7" />
           </span>
-
           <h2 className="mt-5 font-display text-2xl font-semibold">
-            Matricula confirmada
+            Ya esta matriculado
           </h2>
           <p className="mt-2 text-[15px] leading-relaxed text-neutro-600">
-            {estado.mensaje}
+            Su inscripcion en <strong>{programa.titulo}</strong> ya esta activa.
+            No es necesario volver a pagar.
           </p>
-
-          <dl className="mt-6 space-y-3 rounded-lg border border-neutro-200 bg-neutro-50 p-5 text-left text-sm">
-            <div className="flex justify-between gap-4">
-              <dt className="text-neutro-500">Programa</dt>
-              <dd className="text-right font-medium text-marca-900">
-                {programa.titulo}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-neutro-500">Referencia</dt>
-              <dd className="font-mono text-marca-900">{estado.referencia}</dd>
-            </div>
-            {estado.autorizacion ? (
-              <div className="flex justify-between gap-4">
-                <dt className="text-neutro-500">Autorizacion</dt>
-                <dd className="font-mono text-marca-900">{estado.autorizacion}</dd>
-              </div>
-            ) : null}
-            <div className="flex justify-between gap-4 border-t border-neutro-200 pt-3">
-              <dt className="font-medium text-neutro-600">Total</dt>
-              <dd className="font-display text-lg font-bold text-marca-900">
-                {programa.gratuito ? "Gratuito" : formatoCOP(programa.precioCOP)}
-              </dd>
-            </div>
-          </dl>
-
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
-            <BotonEnlace
-              href={
-                programa.tieneCurso
-                  ? `/curso/${programa.slug}`
-                  : `/programas/${programa.slug}`
-              }
-              tamano="lg"
-            >
-              {programa.tieneCurso ? "Comenzar curso" : "Ver programa"}
+            <BotonEnlace href={destino} tamano="lg">
+              {programa.tieneCurso ? "Ir al curso" : "Ver programa"}
               <IconoFlechaDerecha className="size-[18px]" />
             </BotonEnlace>
             <BotonEnlace href="/panel" variante="secundario" tamano="lg">

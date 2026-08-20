@@ -30,8 +30,11 @@ de pantallas:
   con parámetros de búsqueda. Un administrador concluía que no había
   funcionado y volvía a pulsar, revirtiendo su propio cambio.
 - **Trayectoria de marca contrastada.** El claim «más de 15 años de
-  experiencia» se mantiene en Home y acceso porque fue verificado en el sitio
-  institucional público de ENCLAVE durante la revisión de identidad.
+  experiencia» se mantiene en Home y acceso porque procede del sitio público
+  de ENCLAVE (enclaveasesorias.com), que declara «Más de 15 años en el mercado
+  nos han permitido desarrollar un profundo conocimiento». Las áreas de
+  práctica que lista la Home provienen de la misma fuente. Conviene que
+  ENCLAVE confirme ambos datos antes de publicar.
 
 ## P1
 

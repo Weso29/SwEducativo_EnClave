@@ -18,16 +18,16 @@ export default async function PaginaIngreso({
   return (
     <div>
       <h1 className="font-display text-2xl font-bold sm:text-3xl">
-        Iniciar sesion
+        Iniciar sesión
       </h1>
       <p className="mt-2 text-[15px] text-neutro-600">
-        Acceda a sus programas, su Ruta al Cargo y sus certificados.
+        Continúe su formación, revise su Ruta al Cargo y consulte sus certificados.
       </p>
 
       <FormularioIngreso redirigir={redirigir} />
 
       <p className="mt-6 text-center text-sm text-neutro-600">
-        No tiene cuenta?{" "}
+        ¿Aún no tiene cuenta?{" "}
         <Link
           href={
             redirigir

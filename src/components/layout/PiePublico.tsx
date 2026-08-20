@@ -65,7 +65,7 @@ export function PiePublico() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-marca-300 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            ENCLAVE Formacion - Prototipo funcional. Identidad visual provisional.
+            ENCLAVE Formación · Producto digital de ENCLAVE Asesorías y servicios S.A.S.
           </p>
           <p>
             Contenido academico y datos de demostracion. No constituye asesoria

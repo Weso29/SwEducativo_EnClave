@@ -28,6 +28,21 @@ const lista = (datos: FormData, campo: string) =>
       .filter(Boolean),
   );
 
+const temario = (datos: FormData) =>
+  JSON.stringify(
+    texto(datos, "temario")
+      .split("\n")
+      .map((linea) => linea.trim())
+      .filter(Boolean)
+      .map((linea) => {
+        const [titulo, detalle = ""] = linea.split("|").map((parte) => parte.trim());
+        return {
+          titulo,
+          lecciones: detalle.split(";").map((leccion) => leccion.trim()).filter(Boolean),
+        };
+      }),
+  );
+
 const SLUG_VALIDO = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function errorPersistencia(error: unknown): EstadoAdmin {
@@ -82,10 +97,10 @@ export async function guardarPrograma(
     precioCOP,
     gratuito: datos.get("gratuito") === "on",
     destacado: datos.get("destacado") === "on",
-    imagenTono: texto(datos, "imagenTono") || "teal",
+    imagenTono: texto(datos, "imagenTono") || "marca",
     imagenUrl: texto(datos, "imagenUrl") || null,
     orden: entero(datos, "orden"),
-    temario: lista(datos, "temario"),
+    temario: temario(datos),
     resultados: lista(datos, "resultados"),
     requisitos: lista(datos, "requisitos"),
     dirigidoA: lista(datos, "dirigidoA"),

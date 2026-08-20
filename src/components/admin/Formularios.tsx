@@ -44,6 +44,20 @@ function Casilla({
 
 const aLineas = (valor?: string | null) => parseJSON<string[]>(valor, []).join("\n");
 
+const temarioALineas = (valor?: string | null) => {
+  const items = parseJSON<unknown[]>(valor, []);
+  return items
+    .map((item) => {
+      if (typeof item === "string") return item;
+      if (!item || typeof item !== "object") return "";
+      const modulo = item as { titulo?: string; lecciones?: string[] };
+      const lecciones = Array.isArray(modulo.lecciones) ? modulo.lecciones.join("; ") : "";
+      return `${modulo.titulo ?? ""}${lecciones ? ` | ${lecciones}` : ""}`;
+    })
+    .filter(Boolean)
+    .join("\n");
+};
+
 export type ProgramaFormulario = {
   id: string;
   slug: string;
@@ -148,8 +162,8 @@ export function FormularioPrograma({
           <Entrada id="orden" name="orden" type="number" defaultValue={programa?.orden ?? 0} />
         </Campo>
         <Campo etiqueta="Tono visual" htmlFor="imagenTono">
-          <Seleccion id="imagenTono" name="imagenTono" defaultValue={programa?.imagenTono ?? "teal"}>
-            <option value="teal">Verde ENCLAVE</option><option value="indigo">Azul</option><option value="ambar">Dorado</option><option value="esmeralda">Esmeralda</option>
+          <Seleccion id="imagenTono" name="imagenTono" defaultValue={programa?.imagenTono ?? "marca"}>
+            <option value="marca">Verde ENCLAVE</option><option value="acento">Dorado institucional</option><option value="info">Azul profundo</option><option value="exito">Esmeralda</option>
           </Seleccion>
         </Campo>
         <div className="md:col-span-2">
@@ -160,8 +174,8 @@ export function FormularioPrograma({
       </Tarjeta>
 
       <Tarjeta className="grid gap-5 p-5 md:grid-cols-2">
-        <Campo etiqueta="Temario" htmlFor="temario" ayuda="Un punto por línea.">
-          <AreaTexto id="temario" name="temario" className="min-h-40" defaultValue={aLineas(programa?.temario)} />
+        <Campo etiqueta="Temario" htmlFor="temario" ayuda="Un módulo por línea. Formato: Título | lección 1; lección 2.">
+          <AreaTexto id="temario" name="temario" className="min-h-40" defaultValue={temarioALineas(programa?.temario)} />
         </Campo>
         <Campo etiqueta="Resultados de aprendizaje" htmlFor="resultados" ayuda="Un resultado por línea.">
           <AreaTexto id="resultados" name="resultados" className="min-h-40" defaultValue={aLineas(programa?.resultados)} />

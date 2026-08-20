@@ -18,6 +18,10 @@ test.describe("Administración", () => {
     await ingresar(page, CUENTA_ADMIN, "/admin");
     await expect(page.getByRole("heading", { name: "Administración ENCLAVE" })).toBeVisible();
 
+    await page.goto("/admin/programas");
+    await page.getByRole("link", { name: "Editar" }).first().click();
+    await expect(page.locator("#temario")).not.toHaveValue(/\[object Object\]/);
+
     await page.goto("/admin/programas/nuevo");
     await page.fill("#titulo", `Programa QA ${sufijo}`);
     await page.fill("#slug", slugPrograma);

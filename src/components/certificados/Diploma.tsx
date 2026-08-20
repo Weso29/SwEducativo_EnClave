@@ -1,4 +1,4 @@
-import { Simbolo } from "@/components/marca/Logo";
+import { Marca } from "@/components/marca/Logo";
 import { formatoFecha } from "@/lib/utils";
 
 /**
@@ -23,21 +23,21 @@ export function Diploma({
   urlVerificacion: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-lg border-2 border-marca-900 bg-white">
+    <div className="relative overflow-hidden rounded-lg border-2 border-marca-800 bg-white shadow-[var(--shadow-elevada)]">
       {/* Filete superior */}
       <div className="h-2 bg-marca-900" />
 
       <div className="px-6 py-10 text-center sm:px-12 sm:py-14">
         <div className="flex justify-center">
-          <Simbolo className="size-12" />
+          <Marca className="scale-110" />
         </div>
 
-        <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-acento-600">
-          ENCLAVE Formacion
+        <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.24em] text-acento-600">
+          Formación jurídica y preparación profesional
         </p>
 
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-marca-900 sm:text-4xl">
-          Certificado de participacion
+          Certificado de participación
         </h1>
 
         <p className="mt-8 text-sm text-neutro-500">Se certifica que</p>
@@ -46,7 +46,7 @@ export function Diploma({
         </p>
 
         <p className="mt-6 text-sm text-neutro-500">
-          curso y aprobo satisfactoriamente el programa
+          cursó y aprobó satisfactoriamente el programa
         </p>
         <p className="mx-auto mt-2 max-w-xl font-display text-xl font-semibold leading-snug text-marca-800">
           {programa}
@@ -55,20 +55,20 @@ export function Diploma({
         <p className="mt-6 text-sm text-neutro-600">
           con una intensidad de{" "}
           <span className="font-semibold text-marca-900">{horas} horas</span>
-          {" academicas."}
+          {" académicas."}
         </p>
 
         <div className="mx-auto mt-10 flex max-w-lg flex-col items-center gap-8 border-t border-neutro-200 pt-8 sm:flex-row sm:justify-between">
           <div className="text-center sm:text-left">
             <p className="text-[11px] uppercase tracking-wide text-neutro-400">
-              Fecha de expedicion
+              Fecha de expedición
             </p>
             <p className="mt-1 text-sm font-semibold text-marca-900">
               {formatoFecha(emitidoEn)}
             </p>
 
             <p className="mt-4 text-[11px] uppercase tracking-wide text-neutro-400">
-              Codigo de verificacion
+              Código de verificación
             </p>
             <p className="mt-1 font-mono text-sm font-semibold tracking-wider text-marca-900">
               {codigo}
@@ -95,7 +95,7 @@ export function Diploma({
         </p>
 
         <p className="mt-6 text-[10px] leading-relaxed text-neutro-400">
-          Documento emitido por un entorno de demostracion de ENCLAVE Formacion.
+          Certificado emitido por ENCLAVE Formación en entorno de validación del producto.
         </p>
       </div>
 

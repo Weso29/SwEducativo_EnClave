@@ -18,6 +18,7 @@ import {
   IconoLibro,
   IconoPremio,
   IconoReloj,
+  IconoEscudo,
 } from "@/components/ui/Iconos";
 import { formatoCOP, parseJSON } from "@/lib/utils";
 
@@ -223,6 +224,7 @@ export default async function PaginaPrograma({
                     icono: IconoPremio,
                     texto: `Certificado de ${programa.certificaHoras} horas`,
                   },
+                  { icono: IconoEscudo, texto: "Experiencia respaldada por ENCLAVE" },
                 ].map((item) => (
                   <li
                     key={item.texto}

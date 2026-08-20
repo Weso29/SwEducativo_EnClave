@@ -82,7 +82,7 @@ export default async function PaginaPanel() {
         where: { userId: usuario.id },
         orderBy: { emitidoEn: "desc" },
       }),
-      db.publicacion.findMany({ orderBy: { publicadoEn: "desc" }, take: 4 }),
+      db.publicacion.findMany({ where: { publicada: true }, orderBy: { publicadoEn: "desc" }, take: 4 }),
     ]);
 
   const activas = matriculas.filter((m) => m.estado === "activa");
@@ -127,7 +127,7 @@ export default async function PaginaPanel() {
   const recomendados = await db.programa.findMany({
     where: { publicado: true, id: { notIn: idsMatriculados } },
     include: { experto: { select: { nombre: true } } },
-    orderBy: { destacado: "desc" },
+    orderBy: [{ destacado: "desc" }, { orden: "asc" }],
     take: 3,
   });
 
@@ -153,6 +153,28 @@ export default async function PaginaPanel() {
           Preguntar a Justic-IA
         </BotonEnlace>
       </div>
+
+      {/* La primera decisión del panel: responder “¿qué debería hacer ahora?”. */}
+      {proxima ? (
+        <section className="trama-marca mb-8 overflow-hidden rounded-xl border border-marca-800 shadow-[var(--shadow-elevada)]">
+          <div className="grid gap-5 p-6 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-acento-300">Su siguiente paso</p>
+              <p className="mt-2 text-sm font-medium text-marca-200">{proxima.programa}</p>
+              <h2 className="mt-1 font-display text-2xl font-semibold text-white">{proxima.titulo}</h2>
+              <div className="mt-3 flex flex-wrap gap-2"><Insignia tono="oscuro">{ETIQUETA_ITEM[proxima.tipo] ?? proxima.tipo}</Insignia><Insignia tono="oscuro"><IconoReloj className="size-3.5" />{formatoMinutos(proxima.duracionMin)}</Insignia></div>
+            </div>
+            <BotonEnlace href={proxima.href} variante="acento" tamano="lg">Continuar estudiando<IconoFlechaDerecha className="size-[18px]" /></BotonEnlace>
+          </div>
+        </section>
+      ) : (
+        <section className="mb-8 rounded-xl border border-marca-100 bg-marca-50 p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-acento-600">Su siguiente paso</p>
+          <h2 className="mt-2 font-display text-xl font-semibold text-marca-900">Conozca su punto de partida</h2>
+          <p className="mt-1 text-sm text-neutro-600">Realice el diagnóstico de Ruta al Cargo o explore el catálogo para comenzar.</p>
+          <div className="mt-4 flex flex-wrap gap-2"><BotonEnlace href="/ruta-al-cargo">Iniciar diagnóstico</BotonEnlace><BotonEnlace href="/programas" variante="secundario">Ver programas</BotonEnlace></div>
+        </section>
+      )}
 
       {/* ------------------------------------------------------- Indicadores */}
       <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -206,38 +228,6 @@ export default async function PaginaPanel() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* ------------------------------------------------ Columna principal */}
         <div className="space-y-6 lg:col-span-2">
-          {/* Proxima actividad */}
-          {proxima ? (
-            <Tarjeta className="overflow-hidden">
-              <div className="border-b border-neutro-200 bg-marca-900 px-5 py-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-acento-300">
-                  Continue donde quedo
-                </p>
-              </div>
-              <div className="p-5">
-                <p className="text-xs font-medium text-neutro-500">
-                  {proxima.programa}
-                </p>
-                <h2 className="mt-1.5 font-display text-xl font-semibold text-marca-900">
-                  {proxima.titulo}
-                </h2>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <Insignia tono="marca">
-                    {ETIQUETA_ITEM[proxima.tipo] ?? proxima.tipo}
-                  </Insignia>
-                  <Insignia>
-                    <IconoReloj className="size-3.5" />
-                    {formatoMinutos(proxima.duracionMin)}
-                  </Insignia>
-                </div>
-                <BotonEnlace href={proxima.href} className="mt-5" tamano="lg">
-                  Continuar
-                  <IconoFlechaDerecha className="size-[18px]" />
-                </BotonEnlace>
-              </div>
-            </Tarjeta>
-          ) : null}
-
           {/* Programas activos */}
           <Tarjeta>
             <TarjetaCabecera

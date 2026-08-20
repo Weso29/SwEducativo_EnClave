@@ -373,6 +373,9 @@ export default async function PaginaRutaAlCargo() {
             informacion produce siempre el mismo indice, y la formula puede
             sustituirse sin afectar ninguna pantalla.
           </p>
+          <p className="mt-3 text-sm font-medium leading-relaxed text-marca-700">
+            Es un indicador interno de orientación formativa; no corresponde a una métrica oficial de las entidades convocantes ni garantiza resultados.
+          </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {[

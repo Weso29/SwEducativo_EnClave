@@ -117,7 +117,7 @@ async function main() {
 
   // -------------------------------------------------------------- Programas
   const programasPorSlug = new Map<string, string>();
-  for (const p of PROGRAMAS) {
+  for (const [orden, p] of PROGRAMAS.entries()) {
     const expertoId = expertosPorSlug.get(p.expertoSlug);
     if (!expertoId) throw new Error(`Experto no encontrado: ${p.expertoSlug}`);
 
@@ -137,6 +137,7 @@ async function main() {
         gratuito: p.gratuito,
         destacado: p.destacado,
         imagenTono: p.imagenTono,
+        orden,
         certificaHoras: p.certificaHoras,
         temario: JSON.stringify(p.temario),
         resultados: JSON.stringify(p.resultados),

@@ -19,7 +19,7 @@ export async function ingresar(
   await page.goto(destino ? `/ingresar?redirigir=${destino}` : "/ingresar");
   await page.fill("#email", cuenta.email);
   await page.fill("#password", cuenta.clave);
-  await page.getByRole("button", { name: "Iniciar sesion" }).click();
+  await page.getByRole("button", { name: "Iniciar sesión" }).click();
   await page.waitForURL((url) => !url.pathname.startsWith("/ingresar"), {
     timeout: 20_000,
   });

@@ -84,6 +84,16 @@ const BENEFICIOS = [
   },
 ];
 
+const AREAS_ENCLAVE = [
+  "Derecho Penal",
+  "Derecho Disciplinario",
+  "Derecho Administrativo",
+  "Derecho de Familia",
+  "Derecho Laboral",
+  "Derecho Civil",
+  "Derecho Fiscal",
+];
+
 export default async function PaginaInicio() {
   const [destacados, publicaciones, expertos, convocatoria, conteos] =
     await Promise.all([
@@ -91,13 +101,14 @@ export default async function PaginaInicio() {
         where: { publicado: true, destacado: true },
         include: { experto: { select: { nombre: true } } },
         take: 3,
-        orderBy: { creadoEn: "asc" },
+        orderBy: [{ orden: "asc" }, { creadoEn: "asc" }],
       }),
       db.publicacion.findMany({
+        where: { publicada: true },
         orderBy: { publicadoEn: "desc" },
         take: 3,
       }),
-      db.experto.findMany({ take: 4 }),
+      db.experto.findMany({ where: { activo: true }, take: 4 }),
       db.convocatoria.findFirst({
         where: { estado: "abierta" },
         include: {
@@ -107,8 +118,8 @@ export default async function PaginaInicio() {
       }),
       Promise.all([
         db.programa.count({ where: { publicado: true } }),
-        db.publicacion.count(),
-        db.pregunta.count(),
+        db.publicacion.count({ where: { publicada: true } }),
+        db.pregunta.count({ where: { activa: true } }),
       ]),
     ]);
 
@@ -122,19 +133,18 @@ export default async function PaginaInicio() {
           <div className="max-w-3xl">
             <Insignia tono="oscuro" className="mb-6">
               <span className="size-1.5 rounded-full bg-acento-300" />
-              Plataforma LegalTech de formacion profesional
+              Más de 15 años de experiencia jurídica ENCLAVE
             </Insignia>
 
             <h1 className="font-display text-[2rem] font-bold leading-[1.15] text-white sm:text-5xl lg:text-[3.4rem]">
-              Formacion juridica que se mide,{" "}
-              <span className="text-acento-300">no que se supone</span>
+              Formación jurídica y preparación profesional,{" "}
+              <span className="text-acento-300">respaldadas por ENCLAVE</span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-marca-100 sm:text-lg">
-              Programas academicos, preparacion para concursos de meritos,
-              actualizacion normativa y asistencia de estudio con inteligencia
-              artificial. Todo en un solo lugar, con progreso verificable y
-              certificacion comprobable.
+              Estudie, prepárese para concursos, manténgase al día y use
+              herramientas inteligentes de aprendizaje. Una experiencia
+              integrada, con progreso visible, fuentes y certificación verificable.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -152,7 +162,7 @@ export default async function PaginaInicio() {
                 { valor: `${totalProgramas}`, etiqueta: "Programas activos" },
                 { valor: `${totalPreguntas}`, etiqueta: "Preguntas de practica" },
                 { valor: `${totalPublicaciones}`, etiqueta: "Analisis publicados" },
-                { valor: "4", etiqueta: "Motores integrados" },
+                { valor: "15+", etiqueta: "Años de experiencia" },
               ].map((dato) => (
                 <div key={dato.etiqueta} className="flex flex-col-reverse">
                   <dt className="mt-1 text-xs font-medium uppercase tracking-wide text-marca-200">
@@ -223,6 +233,25 @@ export default async function PaginaInicio() {
                 key={programa.slug}
                 programa={programa as ProgramaTarjeta}
               />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------- Áreas de conocimiento */}
+      <section className="border-y border-neutro-200 bg-white py-12 sm:py-14">
+        <div className="contenedor grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <TitularSeccion
+            sobretitulo="Experiencia jurídica ENCLAVE"
+            titulo="Una plataforma que crece desde la práctica profesional"
+            descripcion="Estas áreas orientan el contexto editorial y la evolución del catálogo. La oferta disponible se identifica siempre de forma explícita."
+          />
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {AREAS_ENCLAVE.map((area) => (
+              <div key={area} className="flex min-h-16 items-center rounded-lg border border-neutro-200 bg-neutro-50 px-4 text-sm font-medium leading-snug text-marca-800">
+                <span className="mr-3 size-1.5 shrink-0 rounded-full bg-acento-500" />
+                {area}
+              </div>
             ))}
           </div>
         </div>
@@ -452,7 +481,7 @@ export default async function PaginaInicio() {
           </div>
 
           <p className="mt-6 text-xs text-neutro-400">
-            Perfiles de demostracion elaborados para el prototipo.
+            Perfiles académicos de demostración; la administración permite sustituirlos por el equipo definitivo.
           </p>
         </div>
       </section>
@@ -462,7 +491,8 @@ export default async function PaginaInicio() {
         <div className="contenedor">
           <TitularSeccion
             sobretitulo="Por que ENCLAVE"
-            titulo="Lo que distingue a esta plataforma"
+            titulo="Experiencia jurídica convertida en progreso visible"
+            descripcion="La plataforma extiende el lenguaje institucional de ENCLAVE a un producto educativo digital, medible y cercano."
           />
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2">

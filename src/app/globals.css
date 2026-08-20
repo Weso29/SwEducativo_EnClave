@@ -1,49 +1,48 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   ENCLAVE Formacion - tokens de diseno
+   ENCLAVE Formación - tokens de diseño
    --------------------------------------------------------------------------
-   Identidad PROVISIONAL. Cuando ENCLAVE entregue su manual de marca solo debe
-   cambiarse este bloque @theme (y el logotipo en components/brand/Logo.tsx).
-   Ninguna pantalla referencia colores en crudo: todo pasa por estos tokens.
+   Identidad derivada de los activos y estilos públicos de ENCLAVE Asesorías.
+   La trazabilidad y la guía de sustitución están en docs/BRANDING.md.
    ========================================================================== */
 
 @theme {
-  /* --- Marca: azul tinta juridico ---------------------------------------- */
-  --color-marca-50: #eef3fa;
-  --color-marca-100: #d7e3f4;
-  --color-marca-200: #b0c6e6;
-  --color-marca-300: #7ea3d4;
-  --color-marca-400: #4b7cbd;
-  --color-marca-500: #2b5c9e;
-  --color-marca-600: #1d4478;
-  --color-marca-700: #17335a;
-  --color-marca-800: #122744;
-  --color-marca-900: #0e1d33;
-  --color-marca-950: #080f1c;
+  /* --- Marca: verde petróleo ENCLAVE (#004A61 en el sitio oficial) ------ */
+  --color-marca-50: #eef7f8;
+  --color-marca-100: #d7ecef;
+  --color-marca-200: #add9df;
+  --color-marca-300: #75bcc8;
+  --color-marca-400: #3c98a8;
+  --color-marca-500: #167789;
+  --color-marca-600: #075f74;
+  --color-marca-700: #004a61;
+  --color-marca-800: #053c4d;
+  --color-marca-900: #082f3d;
+  --color-marca-950: #031e28;
 
-  /* --- Acento: bronce. Uso escaso: distincion, certificados, destacados --- */
-  --color-acento-50: #fbf6ec;
-  --color-acento-100: #f5e9cf;
-  --color-acento-200: #e9d09c;
-  --color-acento-300: #dab263;
-  --color-acento-400: #c8963e;
-  --color-acento-500: #ad7a2a;
-  --color-acento-600: #8a5f20;
-  --color-acento-700: #67471b;
+  /* --- Acento: dorado institucional (#B58C5A en el CSS público) --------- */
+  --color-acento-50: #fbf7f1;
+  --color-acento-100: #f3e9da;
+  --color-acento-200: #e6d0b0;
+  --color-acento-300: #d3ae7c;
+  --color-acento-400: #c19765;
+  --color-acento-500: #b58c5a;
+  --color-acento-600: #9a7044;
+  --color-acento-700: #795535;
 
   /* --- Neutros calidos ---------------------------------------------------- */
-  --color-tinta: #14181f;
-  --color-neutro-50: #f8f9fb;
-  --color-neutro-100: #f1f3f7;
-  --color-neutro-200: #e3e7ee;
-  --color-neutro-300: #cdd4e0;
-  --color-neutro-400: #98a3b5;
-  --color-neutro-500: #6b7688;
-  --color-neutro-600: #4d5768;
-  --color-neutro-700: #39424f;
-  --color-neutro-800: #252c36;
-  --color-neutro-900: #161b22;
+  --color-tinta: #030611;
+  --color-neutro-50: #f8f9f8;
+  --color-neutro-100: #f0f2f1;
+  --color-neutro-200: #e1e5e3;
+  --color-neutro-300: #ccd2cf;
+  --color-neutro-400: #929b98;
+  --color-neutro-500: #717887;
+  --color-neutro-600: #525762;
+  --color-neutro-700: #3e444c;
+  --color-neutro-800: #292e35;
+  --color-neutro-900: #171b20;
 
   /* --- Semanticos --------------------------------------------------------- */
   --color-exito-50: #ecfdf5;
@@ -59,8 +58,8 @@
 
   --color-peligro-50: #fef2f2;
   --color-peligro-100: #fee2e2;
-  --color-peligro-500: #c02626;
-  --color-peligro-600: #9f1e1e;
+  --color-peligro-500: #a82d32;
+  --color-peligro-600: #851f23;
 
   --color-info-50: #eff6ff;
   --color-info-100: #dbeafe;
@@ -68,9 +67,9 @@
   --color-info-600: #1d4ed8;
 
   /* --- Tipografia --------------------------------------------------------- */
-  /* Pilas locales: la demo y el build no dependen de Google Fonts ni de red. */
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-sans: "Segoe UI", Aptos, ui-sans-serif, system-ui, -apple-system,
+  /* La marca usa Marcellus + Roboto; las alternativas mantienen el build sin red. */
+  --font-display: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-sans: "Roboto", "Segoe UI", Aptos, ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, Arial, sans-serif;
 
   /* --- Radios y sombras --------------------------------------------------- */
@@ -165,9 +164,10 @@
   background-image:
     radial-gradient(
       55rem 28rem at 78% -10%,
-      rgb(43 92 158 / 0.45),
+      rgb(28 62 114 / 0.48),
       transparent 60%
     ),
+    radial-gradient(32rem 20rem at 8% 105%, rgb(181 140 90 / 0.15), transparent 65%),
     linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 40%);
 }
 

@@ -116,14 +116,14 @@ export function ChatJusticIA({
           <IconoChispa className="size-[18px]" />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-marca-900">Justic-IA</p>
-          <p className="text-xs text-neutro-500">Preguntele a su curso</p>
+          <p className="text-sm font-semibold text-marca-900">Justic-IA · ENCLAVE</p>
+          <p className="text-xs text-neutro-500">Asistente educativo con fuentes</p>
         </div>
         <Insignia
           tono={proveedorInicial === "demo" ? "neutro" : "exito"}
           className="ml-auto"
         >
-          {proveedorInicial === "demo" ? "Modo demostracion" : "Modelo conectado"}
+          {proveedorInicial === "demo" ? "Base controlada" : "Modelo conectado"}
         </Insignia>
       </div>
 
@@ -135,7 +135,7 @@ export function ChatJusticIA({
               <IconoChispa className="size-7" />
             </span>
             <h2 className="mt-4 font-display text-xl font-semibold text-marca-900">
-              Que quiere consultar?
+              ¿Qué quiere estudiar hoy?
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-neutro-600">
               Justic-IA responde con el material de sus programas y del

@@ -65,8 +65,8 @@ export default async function PaginaJusticIA() {
       <>
         <EncabezadoPagina
           sobretitulo="Justic-IA"
-          titulo="Preguntele a su curso"
-          descripcion="Consulte el material de sus programas y del Observatorio. Cada respuesta indica las fuentes que utilizo."
+          titulo="Pregúntele al conocimiento ENCLAVE"
+          descripcion="Consulte el material de sus programas y del Observatorio. Cada respuesta mantiene visible el contexto y las fuentes utilizadas."
         />
 
         <div className="grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
@@ -113,10 +113,8 @@ export default async function PaginaJusticIA() {
 
               {proveedor.nombre === "demo" ? (
                 <p className="mt-4 border-t border-neutro-200 pt-3 text-xs leading-relaxed text-neutro-500">
-                  En modo demostracion las respuestas son deterministas: se
-                  componen a partir de los fragmentos recuperados. Al configurar
-                  AI_PROVIDER y la clave correspondiente, la misma pantalla
-                  consume un modelo real sin cambios.
+                  En esta entrega de revisión las respuestas son deterministas y
+                  se componen únicamente con fragmentos controlados del contenido semilla.
                 </p>
               ) : null}
             </Tarjeta>
@@ -131,7 +129,7 @@ export default async function PaginaJusticIA() {
     <>
       <EncabezadoPagina
         sobretitulo="Justic-IA"
-        titulo="Preguntele a su curso"
+        titulo="Pregúntele al conocimiento ENCLAVE"
         descripcion="Un asistente de estudio que responde sobre el material de sus programas y del Observatorio Juridico, citando siempre de donde sale cada afirmacion."
       />
 

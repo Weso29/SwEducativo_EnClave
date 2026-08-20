@@ -35,7 +35,7 @@ export function AvisoCredencialesDemo() {
   return (
     <div className="mt-6 rounded-lg border border-dashed border-neutro-300 bg-white p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-neutro-400">
-        Cuentas de demostracion
+        Accesos para revisión
       </p>
       <ul className="mt-3 space-y-2">
         {CUENTAS.map((cuenta) => (
@@ -51,7 +51,7 @@ export function AvisoCredencialesDemo() {
               onClick={() => rellenar(cuenta.email, cuenta.clave)}
               className="shrink-0 rounded-md border border-neutro-300 px-2.5 py-1.5 text-xs font-medium text-marca-700 transition-colors hover:bg-neutro-50"
             >
-              {copiado === cuenta.email ? "Listo" : "Usar"}
+              {copiado === cuenta.email ? "Datos cargados" : "Usar acceso"}
             </button>
           </li>
         ))}

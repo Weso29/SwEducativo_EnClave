@@ -20,7 +20,7 @@ export function FormularioIngreso({ redirigir }: { redirigir?: string }) {
 
         {estado.error ? <Aviso tono="peligro">{estado.error}</Aviso> : null}
 
-        <Campo etiqueta="Correo electronico" htmlFor="email" requerido>
+        <Campo etiqueta="Correo electrónico" htmlFor="email" requerido>
           <Entrada
             id="email"
             name="email"
@@ -47,12 +47,12 @@ export function FormularioIngreso({ redirigir }: { redirigir?: string }) {
             href="/recuperar"
             className="text-sm font-medium text-marca-600 underline underline-offset-2"
           >
-            Olvido su contrasena?
+            ¿Olvidó su contraseña?
           </Link>
         </div>
 
         <Boton type="submit" tamano="lg" className="w-full" disabled={pendiente}>
-          {pendiente ? "Verificando..." : "Iniciar sesion"}
+          {pendiente ? "Verificando..." : "Iniciar sesión"}
         </Boton>
       </form>
 

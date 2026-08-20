@@ -44,7 +44,7 @@ export default async function PaginaCatalogo({
       ...(filtros.precio === "gratis" ? { gratuito: true } : {}),
     },
     include: { experto: { select: { nombre: true } } },
-    orderBy: [{ destacado: "desc" }, { creadoEn: "asc" }],
+    orderBy: [{ destacado: "desc" }, { orden: "asc" }, { creadoEn: "asc" }],
   });
 
   // La busqueda textual se resuelve en memoria: SQLite no ofrece un `contains`

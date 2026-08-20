@@ -19,7 +19,7 @@ const VARIANTES: Record<VarianteBoton, string> = {
   fantasma:
     "bg-transparent text-marca-700 border border-transparent hover:bg-marca-50",
   acento:
-    "bg-acento-400 text-marca-950 border border-transparent hover:bg-acento-300 active:bg-acento-500 font-semibold",
+    "bg-acento-500 text-white border border-transparent hover:bg-acento-600 active:bg-acento-700 font-semibold",
 };
 
 const TAMANOS: Record<TamanoBoton, string> = {

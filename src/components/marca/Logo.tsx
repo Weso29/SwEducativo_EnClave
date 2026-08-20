@@ -1,17 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/**
- * Identidad PROVISIONAL de ENCLAVE Formacion.
- * Cuando llegue el manual de marca definitivo se sustituye unicamente este
- * archivo (y los tokens de color en globals.css). Ninguna pantalla dibuja el
- * logotipo por su cuenta.
- */
-
 export const NOMBRE_MARCA = "ENCLAVE";
-export const SUBMARCA = "Formacion";
-export const DESCRIPTOR = "Formacion juridica, concursos y actualizacion profesional";
+export const SUBMARCA = "Formación";
+export const DESCRIPTOR = "Formación jurídica y preparación profesional";
 
+/**
+ * Tratamiento de producto construido con el logo público oficial de ENCLAVE.
+ * La denominación “Formación” permanece fuera del arte para no modificarlo.
+ */
 export function Marca({
   claro = false,
   conDescriptor = false,
@@ -23,74 +21,33 @@ export function Marca({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <Simbolo claro={claro} />
+      <Image
+        src={claro ? "/marca/enclave-logo-blanco.png" : "/marca/enclave-logo.png"}
+        alt="ENCLAVE Asesorías y servicios"
+        width={190}
+        height={61}
+        className="h-auto w-[126px] object-contain sm:w-[136px]"
+        priority
+      />
+      <span className={cn("h-8 w-px shrink-0", claro ? "bg-white/25" : "bg-neutro-300")} aria-hidden="true" />
       <span className="flex flex-col leading-none">
-        <span className="flex items-baseline gap-1.5">
-          <span
-            className={cn(
-              "font-display text-[19px] font-bold tracking-[0.02em]",
-              claro ? "text-white" : "text-marca-900",
-            )}
-          >
-            {NOMBRE_MARCA}
-          </span>
-          <span
-            className={cn(
-              "font-display text-[19px] font-normal",
-              claro ? "text-acento-300" : "text-acento-500",
-            )}
-          >
-            {SUBMARCA}
-          </span>
-        </span>
-        {conDescriptor ? (
-          <span
-            className={cn(
-              "mt-1 text-[10.5px] font-medium uppercase tracking-[0.11em]",
-              claro ? "text-marca-200" : "text-neutro-500",
-            )}
-          >
-            {DESCRIPTOR}
-          </span>
-        ) : null}
+        <span className={cn("font-display text-[15px] tracking-[0.02em]", claro ? "text-white" : "text-marca-800")}>{SUBMARCA}</span>
+        {conDescriptor ? <span className={cn("mt-1 max-w-32 text-[9px] font-medium uppercase leading-tight tracking-[0.09em]", claro ? "text-marca-200" : "text-neutro-500")}>{DESCRIPTOR}</span> : null}
       </span>
     </span>
   );
 }
 
-/**
- * Simbolo: dos bloques desplazados que sugieren un enclave -- un recinto
- * dentro de otro. Geometrico y neutro, sin alusiones institucionales.
- */
-export function Simbolo({
-  claro = false,
-  className,
-}: {
-  claro?: boolean;
-  className?: string;
-}) {
+export function Simbolo({ className }: { claro?: boolean; className?: string }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      className={cn("size-8 shrink-0", className)}
+    <Image
+      src="/marca/enclave-isotipo.png"
+      alt=""
+      width={188}
+      height={91}
+      className={cn("h-auto w-16 object-contain", className)}
       aria-hidden="true"
-    >
-      <rect
-        x="2"
-        y="2"
-        width="28"
-        height="28"
-        rx="6"
-        fill={claro ? "#ffffff" : "#17335a"}
-      />
-      <path
-        d="M9 10.5h11M9 16h8M9 21.5h11"
-        stroke={claro ? "#17335a" : "#ffffff"}
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <circle cx="23" cy="16" r="2.4" fill="#c8963e" />
-    </svg>
+    />
   );
 }
 
@@ -104,7 +61,7 @@ export function EnlaceMarca({
   className?: string;
 }) {
   return (
-    <Link href={href} className={cn("shrink-0", className)} aria-label="ENCLAVE Formacion - inicio">
+    <Link href={href} className={cn("shrink-0", className)} aria-label="ENCLAVE Formación - inicio">
       <Marca claro={claro} />
     </Link>
   );

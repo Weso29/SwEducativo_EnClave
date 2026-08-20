@@ -110,6 +110,9 @@ export default async function PaginaResultado({
             <p className="mt-2.5 text-[15px] leading-relaxed text-neutro-700">
               {interpretacionIPC(intento.ipc)}
             </p>
+            <p className="mt-3 rounded-md border border-acento-100 bg-acento-50 px-3 py-2 text-xs leading-relaxed text-acento-700">
+              El IPC es un indicador interno de orientación formativa de ENCLAVE. No es una medición oficial ni predice el resultado de una convocatoria.
+            </p>
 
             <dl className="mt-6 grid gap-4 sm:grid-cols-3">
               {[

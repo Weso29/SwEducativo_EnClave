@@ -17,19 +17,19 @@ export default function LayoutAuth({
 
         <div className="max-w-md">
           <h2 className="font-display text-3xl font-semibold leading-tight text-white">
-            Formacion juridica que se mide, no que se supone
+            Formación jurídica y preparación profesional respaldadas por ENCLAVE
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-marca-100">
-            Su cuenta reune en un solo lugar los programas que cursa, su
-            preparacion para concursos, las novedades del Observatorio y el
+            Su cuenta reúne en un solo lugar los programas que cursa, su
+            preparación para concursos, las novedades del Observatorio y el
             asistente de estudio Justic-IA.
           </p>
 
           <ul className="mt-8 space-y-3">
             {[
               "Progreso y certificados verificables",
-              "Diagnostico por competencias e indice IPC",
-              "Simulacros cronometrados con retroalimentacion",
+              "Diagnóstico por competencias e indicador IPC",
+              "Simulacros cronometrados con retroalimentación",
             ].map((punto) => (
               <li key={punto} className="flex items-start gap-2.5">
                 <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-acento-400" />
@@ -39,8 +39,8 @@ export default function LayoutAuth({
           </ul>
         </div>
 
-        <p className="text-xs text-marca-300">
-          Prototipo funcional. Identidad visual provisional.
+        <p className="text-xs leading-relaxed text-marca-300">
+          Más de 15 años de experiencia jurídica, ahora en una experiencia digital de formación.
         </p>
       </aside>
 

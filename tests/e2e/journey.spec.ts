@@ -71,7 +71,7 @@ test.describe("Journey principal", () => {
     /* ---------------------------------------------------- 1. Descubrimiento */
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: /Formacion juridica que se mide/ }),
+      page.getByRole("heading", { name: /Formación jurídica y preparación profesional/ }),
     ).toBeVisible();
 
     /* -------------------------------------------------- 2. Explorar catalogo */

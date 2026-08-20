@@ -15,6 +15,7 @@ export type ProgramaTarjeta = {
   precioCOP: number;
   gratuito: boolean;
   imagenTono: string;
+  imagenUrl?: string | null;
   experto: { nombre: string };
 };
 
@@ -37,25 +38,31 @@ const TONOS_PORTADA: Record<string, string> = {
  * Portada sin imagen: bandas diagonales tenues sobre color solido. Evita
  * depender de fotografia de archivo y mantiene la tarjeta legible en movil.
  */
-function Portada({ tono, tipo }: { tono: string; tipo: string }) {
+function Portada({ tono, tipo, area, imagenUrl }: { tono: string; tipo: string; area: string; imagenUrl?: string | null }) {
   return (
     <div
       className={cn(
-        "relative flex h-28 items-end overflow-hidden rounded-t-lg px-4 pb-3",
+        "relative flex h-32 items-end overflow-hidden rounded-t-lg px-5 pb-4",
         TONOS_PORTADA[tono] ?? TONOS_PORTADA.marca,
       )}
     >
+      {imagenUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={imagenUrl} alt="" className="absolute inset-0 size-full object-cover" />
+      ) : null}
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-[0.13]"
+        className="absolute inset-0 opacity-[0.16]"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 13px)",
+            "radial-gradient(circle at 84% 20%, #fff 0 2px, transparent 3px), repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 16px)",
         }}
       />
-      <span className="relative text-[11px] font-semibold uppercase tracking-[0.13em]">
-        {ETIQUETA_TIPO[tipo] ?? tipo}
-      </span>
+      {imagenUrl ? <div className="absolute inset-0 bg-marca-950/55" /> : null}
+      <div className="relative flex w-full items-end justify-between gap-4">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.13em]">{ETIQUETA_TIPO[tipo] ?? tipo}</span>
+        <span className="max-w-[45%] text-right text-[10px] font-medium uppercase tracking-[0.09em] opacity-75">{area}</span>
+      </div>
     </div>
   );
 }
@@ -66,7 +73,7 @@ export function TarjetaPrograma({ programa }: { programa: ProgramaTarjeta }) {
     // `after:absolute after:inset-0` y sin un ancestro posicionado ese overlay
     // se resuelve contra el viewport, tapando el resto de la pagina.
     <article className="superficie group relative flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[var(--shadow-elevada)]">
-      <Portada tono={programa.imagenTono} tipo={programa.tipo} />
+      <Portada tono={programa.imagenTono} tipo={programa.tipo} area={programa.area} imagenUrl={programa.imagenUrl} />
 
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-2.5 flex flex-wrap gap-1.5">

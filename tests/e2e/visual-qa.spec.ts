@@ -41,7 +41,7 @@ test.describe("QA visual - escritorio", () => {
     await capturar(page, "03-ficha-programa-escritorio");
 
     await page.goto("/ingresar");
-    await expect(page.getByRole("heading", { name: "Iniciar sesion" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
     await capturar(page, "04-ingresar-escritorio");
 
     await page.goto("/registro");
@@ -101,7 +101,7 @@ test.describe("QA visual - escritorio", () => {
     await capturar(page, "16-certificados-escritorio");
 
     await page.goto("/certificados/ENC-2026-A7F3D9");
-    await expect(page.getByText("Certificado de participacion")).toBeVisible();
+    await expect(page.getByText("Certificado de participación")).toBeVisible();
     await capturar(page, "16b-certificado-diploma-escritorio");
 
     await page.goto("/verificar/ENC-2026-A7F3D9");
@@ -128,7 +128,7 @@ test.describe("QA visual - escritorio", () => {
   test("administracion", async ({ page }) => {
     await ingresar(page, CUENTA_ADMIN);
     await page.goto("/admin");
-    await expect(page.getByRole("heading", { name: "Panel de control" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Administración ENCLAVE" })).toBeVisible();
     await capturar(page, "20-admin-escritorio");
   });
 });

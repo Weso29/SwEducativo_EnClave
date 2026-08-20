@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const pub = await db.publicacion.findUnique({ where: { slug } });
-  if (!pub) return { title: "Publicacion no encontrada" };
+  if (!pub || !pub.publicada) return { title: "Publicacion no encontrada" };
   return { title: pub.titulo, description: pub.resumen };
 }
 
@@ -28,7 +28,7 @@ export default async function PaginaPublicacion({
 }) {
   const { slug } = await params;
   const publicacion = await db.publicacion.findUnique({ where: { slug } });
-  if (!publicacion) notFound();
+  if (!publicacion || !publicacion.publicada) notFound();
 
   const usuario = await obtenerUsuario();
 
@@ -46,7 +46,7 @@ export default async function PaginaPublicacion({
   const etiquetas = parseJSON<string[]>(publicacion.etiquetas, []);
 
   const relacionadas = await db.publicacion.findMany({
-    where: { categoria: publicacion.categoria, NOT: { id: publicacion.id } },
+    where: { categoria: publicacion.categoria, publicada: true, NOT: { id: publicacion.id } },
     orderBy: { publicadoEn: "desc" },
     take: 3,
   });
@@ -136,7 +136,11 @@ export default async function PaginaPublicacion({
               <div>
                 <dt className="text-xs text-neutro-500">Fuente</dt>
                 <dd className="mt-0.5 font-medium leading-snug text-marca-800">
-                  {publicacion.fuente}
+                  {publicacion.urlFuente ? (
+                    <a href={publicacion.urlFuente} target="_blank" rel="noreferrer" className="underline decoration-neutro-300 underline-offset-2 hover:text-marca-600">
+                      {publicacion.fuente}
+                    </a>
+                  ) : publicacion.fuente}
                 </dd>
               </div>
             </dl>

@@ -35,6 +35,7 @@ export default async function PaginaObservatorio({
 
   const publicaciones = await db.publicacion.findMany({
     where: {
+      publicada: true,
       ...(filtros.categoria ? { categoria: filtros.categoria } : {}),
       ...(filtros.guardadas === "1" && usuario
         ? { id: { in: [...idsGuardados] } }
@@ -59,6 +60,7 @@ export default async function PaginaObservatorio({
     : porEtiqueta;
 
   const todas = await db.publicacion.findMany({
+    where: { publicada: true },
     select: { categoria: true, etiquetas: true },
   });
 

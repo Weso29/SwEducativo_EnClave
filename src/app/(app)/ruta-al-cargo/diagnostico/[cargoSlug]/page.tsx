@@ -24,7 +24,7 @@ export default async function PaginaDiagnostico({
     where: { slug: cargoSlug },
     include: {
       convocatoria: { include: { entidad: true } },
-      preguntas: { where: { uso: { in: ["ambos", "diagnostico"] } } },
+      preguntas: { where: { activa: true, uso: { in: ["ambos", "diagnostico"] } } },
     },
   });
   if (!cargo) notFound();

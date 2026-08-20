@@ -35,7 +35,7 @@ export async function enviarDiagnostico(
 
   const cargo = await db.cargo.findUnique({
     where: { id: cargoId },
-    include: { preguntas: true },
+    include: { preguntas: { where: { activa: true } } },
   });
   if (!cargo) return { ok: false, error: "El cargo no existe." };
 
@@ -99,7 +99,7 @@ export async function enviarSimulacro(
 
   const cargo = await db.cargo.findUnique({
     where: { id: cargoId },
-    include: { preguntas: true },
+    include: { preguntas: { where: { activa: true } } },
   });
   if (!cargo) return { ok: false, error: "El cargo no existe." };
 

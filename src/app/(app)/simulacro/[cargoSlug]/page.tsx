@@ -28,7 +28,7 @@ export default async function PaginaSimulacro({
     where: { slug: cargoSlug },
     include: {
       convocatoria: { include: { entidad: true } },
-      preguntas: { where: { uso: { in: ["ambos", "simulacro"] } } },
+      preguntas: { where: { activa: true, uso: { in: ["ambos", "simulacro"] } } },
     },
   });
   if (!cargo) notFound();

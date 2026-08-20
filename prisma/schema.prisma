@@ -75,6 +75,9 @@ model Experto {
   bio       String
   areas     String
   iniciales String
+  activo    Boolean    @default(true)
+  fotoUrl   String?
+  enlaceUrl String?
   programas Programa[]
 }
 
@@ -94,6 +97,8 @@ model Programa {
   gratuito        Boolean  @default(false)
   destacado       Boolean  @default(false)
   imagenTono      String   @default("indigo")
+  imagenUrl       String?
+  orden           Int      @default(0)
   temario         String
   resultados      String
   requisitos      String
@@ -231,17 +236,18 @@ model Cargo {
 }
 
 model Pregunta {
-  id          String @id @default(cuid())
+  id          String  @id @default(cuid())
   cargoId     String
-  cargo       Cargo  @relation(fields: [cargoId], references: [id], onDelete: Cascade)
+  cargo       Cargo   @relation(fields: [cargoId], references: [id], onDelete: Cascade)
   uso         String
   competencia String
   enunciado   String
   opciones    String
   respuesta   String
   explicacion String
-  dificultad  String @default("media")
-  fuenteDemo  String @default("Contenido de demostracion ENCLAVE")
+  dificultad  String  @default("media")
+  fuenteDemo  String  @default("Contenido de demostracion ENCLAVE")
+  activa      Boolean @default(true)
 
   @@index([cargoId])
 }
@@ -292,8 +298,10 @@ model Publicacion {
   categoria   String
   etiquetas   String
   fuente      String
+  urlFuente   String?
   esDemo      Boolean  @default(true)
   destacada   Boolean  @default(false)
+  publicada   Boolean  @default(true)
   publicadoEn DateTime
   creadoEn    DateTime @default(now())
 

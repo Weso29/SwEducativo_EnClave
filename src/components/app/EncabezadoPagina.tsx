@@ -40,7 +40,11 @@ export function EncabezadoPagina({
             </p>
           ) : null}
         </div>
-        {accion ? <div className="shrink-0">{accion}</div> : null}
+        {/* En movil ocupa el ancho completo para que los botones puedan
+            envolverse; a partir de sm vuelve a ser una columna fija. */}
+        {accion ? (
+          <div className="w-full sm:w-auto sm:shrink-0">{accion}</div>
+        ) : null}
       </div>
     </div>
   );

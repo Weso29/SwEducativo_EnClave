@@ -369,19 +369,40 @@ async function main() {
     gestion: 0.5,
   };
 
-  const respuestasDiag: { preguntaId: string; opcionId: string }[] = [];
-  const contadores = new Map<string, number>();
+  const { calificarSeed, ipcSeed, seleccionarPreguntasSeed } = await import(
+    "./ayudas-calculo"
+  );
 
-  const preguntasDiag = preguntasJuez
-    .filter((p) => p.uso === "ambos" || p.uso === "diagnostico")
-    .slice(0, 12);
+  const preguntasDiag = seleccionarPreguntasSeed(
+    preguntasJuez.filter((p) => p.uso === "ambos" || p.uso === "diagnostico"),
+    12,
+  );
+
+  // Aciertos objetivo por competencia sobre las preguntas efectivamente
+  // seleccionadas: se calcula primero cuantas toco a cada una y luego cuantas
+  // debe acertar, para que la tasa se respete sea cual sea el reparto.
+  const totalPorCompetencia = new Map<string, number>();
+  for (const p of preguntasDiag) {
+    totalPorCompetencia.set(
+      p.competencia,
+      (totalPorCompetencia.get(p.competencia) ?? 0) + 1,
+    );
+  }
+
+  const aciertosObjetivo = new Map<string, number>();
+  for (const [clave, total] of totalPorCompetencia) {
+    const tasa = desempenoPorCompetencia[clave] ?? 0.5;
+    aciertosObjetivo.set(clave, Math.round(tasa * total));
+  }
+
+  const respuestasDiag: { preguntaId: string; opcionId: string }[] = [];
+  const acertadas = new Map<string, number>();
 
   for (const p of preguntasDiag) {
-    const vistas = contadores.get(p.competencia) ?? 0;
-    contadores.set(p.competencia, vistas + 1);
-    const tasa = desempenoPorCompetencia[p.competencia] ?? 0.5;
-    // Distribucion determinista: acierta mientras no supere la tasa objetivo.
-    const acierta = vistas < Math.round(tasa * 4);
+    const yaAcertadas = acertadas.get(p.competencia) ?? 0;
+    const acierta = yaAcertadas < (aciertosObjetivo.get(p.competencia) ?? 0);
+    if (acierta) acertadas.set(p.competencia, yaAcertadas + 1);
+
     const opciones = JSON.parse(p.opciones) as { id: string }[];
     const incorrecta = opciones.find((o) => o.id !== p.respuesta)!.id;
     respuestasDiag.push({
@@ -390,7 +411,6 @@ async function main() {
     });
   }
 
-  const { calificarSeed, ipcSeed } = await import("./ayudas-calculo");
   const resultadoDiag = calificarSeed(preguntasDiag, respuestasDiag);
   const ipcDiag = ipcSeed(resultadoDiag.porCompetencia, pctIA, 1);
 
@@ -407,7 +427,7 @@ async function main() {
   });
 
   // Simulacro historico con un desempeno algo mejor.
-  const preguntasSim = preguntasJuez.slice(0, 15);
+  const preguntasSim = seleccionarPreguntasSeed(preguntasJuez, 15);
   const respuestasSim = preguntasSim.map((p, i) => {
     const opciones = JSON.parse(p.opciones) as { id: string }[];
     const incorrecta = opciones.find((o) => o.id !== p.respuesta)!.id;

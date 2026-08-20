@@ -153,7 +153,7 @@ export function TarjetaCabecera({
           <p className="mt-0.5 text-sm text-neutro-500">{descripcion}</p>
         ) : null}
       </div>
-      {accion ? <div className="shrink-0">{accion}</div> : null}
+      {accion ? <div className="w-full sm:w-auto sm:shrink-0">{accion}</div> : null}
     </div>
   );
 }
@@ -416,7 +416,7 @@ export function TitularSeccion({
           </p>
         ) : null}
       </div>
-      {accion ? <div className="shrink-0">{accion}</div> : null}
+      {accion ? <div className="w-full sm:w-auto sm:shrink-0">{accion}</div> : null}
     </div>
   );
 }

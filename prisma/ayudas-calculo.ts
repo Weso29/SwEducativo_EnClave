@@ -51,6 +51,49 @@ const PESOS: Record<string, number> = {
   "etica-fiscal": 0.1,
 };
 
+/**
+ * Reparte por rondas una pregunta de cada competencia, empezando por la de
+ * mayor peso. Espeja seleccionarPreguntas() de src/lib/concursos.ts para que
+ * el historial sembrado cubra las mismas competencias que la prueba real.
+ */
+export function seleccionarPreguntasSeed<T extends { competencia: string }>(
+  preguntas: T[],
+  cantidad: number,
+): T[] {
+  if (preguntas.length <= cantidad) return preguntas;
+
+  const porCompetencia = new Map<string, T[]>();
+  for (const pregunta of preguntas) {
+    const grupo = porCompetencia.get(pregunta.competencia) ?? [];
+    grupo.push(pregunta);
+    porCompetencia.set(pregunta.competencia, grupo);
+  }
+
+  const claves = [...porCompetencia.keys()].sort((a, b) => {
+    const diferencia = (PESOS[b] ?? 0) - (PESOS[a] ?? 0);
+    return diferencia !== 0 ? diferencia : a.localeCompare(b);
+  });
+
+  const seleccion: T[] = [];
+  let ronda = 0;
+
+  while (seleccion.length < cantidad) {
+    let anadida = false;
+    for (const clave of claves) {
+      if (seleccion.length >= cantidad) break;
+      const pregunta = porCompetencia.get(clave)?.[ronda];
+      if (pregunta) {
+        seleccion.push(pregunta);
+        anadida = true;
+      }
+    }
+    if (!anadida) break;
+    ronda++;
+  }
+
+  return seleccion;
+}
+
 export function calificarSeed(
   preguntas: PreguntaMinima[],
   respuestas: RespuestaMinima[],

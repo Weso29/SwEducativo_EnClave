@@ -155,7 +155,7 @@ export default async function PaginaPanel() {
       </div>
 
       {/* ------------------------------------------------------- Indicadores */}
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
           {
             icono: IconoLibro,
@@ -195,7 +195,7 @@ export default async function PaginaPanel() {
                 </p>
                 <p className="mt-1 truncate text-xs text-neutro-500">{kpi.pie}</p>
               </div>
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-marca-50 text-marca-600">
+              <span className="hidden size-9 shrink-0 items-center justify-center rounded-lg bg-marca-50 text-marca-600 sm:inline-flex">
                 <kpi.icono className="size-[18px]" />
               </span>
             </div>

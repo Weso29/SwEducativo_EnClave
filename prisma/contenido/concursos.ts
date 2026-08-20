@@ -691,8 +691,3 @@ export const ENTIDADES: EntidadSeed[] = [
   },
 ];
 
-/** Numero de preguntas que se presentan en cada modalidad. */
-export const PREGUNTAS_DIAGNOSTICO = 12;
-export const PREGUNTAS_SIMULACRO = 15;
-/** Duracion del simulacro en minutos. */
-export const MINUTOS_SIMULACRO = 20;

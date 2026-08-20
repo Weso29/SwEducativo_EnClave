@@ -89,44 +89,47 @@
    Base
    ========================================================================== */
 
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
+/* Estos estilos van en @layer base a proposito: el CSS sin capa gana a las
+   utilidades de Tailwind, y entonces el color por defecto de los titulos
+   anularia un `text-white` sobre fondo oscuro. Dentro de la capa, cualquier
+   utilidad de color aplicada en el marcado tiene prioridad. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
 
-body {
-  background-color: var(--color-neutro-50);
-  color: var(--color-tinta);
-  font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04";
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+  body {
+    background-color: var(--color-neutro-50);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Evita desbordes horizontales en moviles estrechos (360px). */
+    overflow-x: hidden;
+  }
 
-/* Evita desbordes horizontales en moviles estrechos (360px). */
-body {
-  overflow-x: hidden;
-}
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.018em;
+    color: var(--color-marca-900);
+    text-wrap: balance;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  letter-spacing: -0.018em;
-  color: var(--color-marca-900);
-  text-wrap: balance;
-}
+  p {
+    text-wrap: pretty;
+  }
 
-p {
-  text-wrap: pretty;
-}
-
-/* Foco visible y consistente en todo el producto. */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-marca-500);
-  outline-offset: 2px;
-  border-radius: 4px;
+  /* Foco visible y consistente en todo el producto. */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-marca-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 
 /* ==========================================================================

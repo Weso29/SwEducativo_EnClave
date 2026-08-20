@@ -1,7 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Aviso, Boton, Insignia, Tarjeta } from "@/components/ui";
 import {
   IconoAlerta,
@@ -39,10 +38,9 @@ export function Cuestionario({
     segundos: number,
   ) => Promise<{ ok: boolean; destino?: string; error?: string }>;
 }) {
-  const router = useRouter();
   const [indice, setIndice] = useState(0);
   const [respuestas, setRespuestas] = useState<Record<string, string>>({});
-  const [enviando, iniciarEnvio] = useTransition();
+  const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmando, setConfirmando] = useState(false);
 
@@ -67,16 +65,26 @@ export function Cuestionario({
         opcionId,
       }));
 
-      iniciarEnvio(async () => {
-        const resultado = await onEnviar(lista, segundos);
-        if (!resultado.ok) {
-          setError(resultado.error ?? "No fue posible registrar sus respuestas.");
-          return;
-        }
-        if (resultado.destino) router.push(resultado.destino);
-      });
+      setEnviando(true);
+      setError(null);
+      void onEnviar(lista, segundos)
+        .then((resultado) => {
+          if (!resultado.ok) {
+            setError(resultado.error ?? "No fue posible registrar sus respuestas.");
+            return;
+          }
+          if (resultado.destino) {
+            window.location.assign(resultado.destino);
+            return;
+          }
+          setError("La calificacion se guardo, pero no fue posible abrir el resultado.");
+        })
+        .catch(() => {
+          setError("No fue posible registrar sus respuestas. Intente de nuevo.");
+        })
+        .finally(() => setEnviando(false));
     },
-    [completo, inicio, respuestas, onEnviar, router],
+    [completo, inicio, respuestas, onEnviar],
   );
 
   // Cronometro: al agotarse se envia automaticamente lo respondido.

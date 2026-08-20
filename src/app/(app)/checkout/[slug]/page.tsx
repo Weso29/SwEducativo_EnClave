@@ -23,10 +23,8 @@ export default async function PaginaCheckout({
   });
   if (!programa || !programa.publicado) notFound();
 
-  // No se redirige cuando ya hay matricula: tras un pago exitoso la accion
-  // revalida esta ruta, y un redirect aqui sacaria al comprador de la pantalla
-  // de confirmacion antes de que pueda ver su referencia. El estado se pasa al
-  // formulario, que decide que mostrar.
+  // No se redirige cuando ya hay matricula: el estado se pasa al formulario,
+  // que decide que mostrar antes de iniciar una nueva compra.
   const lms = obtenerLms();
   const yaMatriculado = await lms.estaMatriculado(usuario.id, programa.id);
 

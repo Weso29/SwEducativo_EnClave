@@ -1,8 +1,6 @@
 "use server";
 
 import { Prisma } from "@prisma/client";
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { requerirAdmin } from "@/lib/auth/session";
 import { obtenerLms } from "@/lib/lms";
@@ -10,7 +8,13 @@ import { obtenerLms } from "@/lib/lms";
 export type EstadoAdmin = {
   error?: string;
   exito?: string;
+  /** Id del registro guardado. El formulario lo usa para fijar la URL tras crear. */
+  id?: string;
+  /** Identifica cada guardado para confirmar que la navegación ya terminó. */
+  revision?: string;
 };
+
+const revisionGuardado = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 const texto = (datos: FormData, campo: string) =>
   String(datos.get(campo) ?? "").trim();
@@ -113,11 +117,15 @@ export async function guardarPrograma(
     const programa = id
       ? await db.programa.update({ where: { id }, data })
       : await db.programa.create({ data });
-    revalidatePath("/admin");
-    revalidatePath("/admin/programas");
-    revalidatePath("/programas");
-    revalidatePath(`/programas/${programa.slug}`);
-    redirect(`/admin/programas/${programa.id}?guardado=1`);
+    // Se devuelve el estado en lugar de redirigir: combinar redirect()
+    // con useActionState dejaba el boton en "Guardando..." de forma
+    // intermitente, aunque el registro ya estuviera escrito. El
+    // formulario fija la URL del nuevo registro con router.replace.
+    return {
+      exito: "Programa guardado correctamente.",
+      id: programa.id,
+      revision: revisionGuardado(),
+    };
   } catch (error) {
     if (error && typeof error === "object" && "digest" in error) throw error;
     return errorPersistencia(error);
@@ -127,12 +135,9 @@ export async function guardarPrograma(
 export async function alternarPrograma(datos: FormData): Promise<void> {
   await requerirAdmin();
   const id = texto(datos, "id");
-  const programa = await db.programa.findUnique({ where: { id }, select: { publicado: true, slug: true } });
+  const programa = await db.programa.findUnique({ where: { id }, select: { publicado: true } });
   if (!programa) return;
   await db.programa.update({ where: { id }, data: { publicado: !programa.publicado } });
-  revalidatePath("/admin/programas");
-  revalidatePath("/programas");
-  revalidatePath(`/programas/${programa.slug}`);
 }
 
 export async function guardarExperto(
@@ -169,9 +174,15 @@ export async function guardarExperto(
     const experto = id
       ? await db.experto.update({ where: { id }, data })
       : await db.experto.create({ data });
-    revalidatePath("/admin/expertos");
-    revalidatePath("/programas");
-    redirect(`/admin/expertos/${experto.id}?guardado=1`);
+    // Se devuelve el estado en lugar de redirigir: combinar redirect()
+    // con useActionState dejaba el boton en "Guardando..." de forma
+    // intermitente, aunque el registro ya estuviera escrito. El
+    // formulario fija la URL del nuevo registro con router.replace.
+    return {
+      exito: "Experto guardado correctamente.",
+      id: experto.id,
+      revision: revisionGuardado(),
+    };
   } catch (error) {
     if (error && typeof error === "object" && "digest" in error) throw error;
     return errorPersistencia(error);
@@ -184,7 +195,6 @@ export async function alternarExperto(datos: FormData): Promise<void> {
   const experto = await db.experto.findUnique({ where: { id }, select: { activo: true } });
   if (!experto) return;
   await db.experto.update({ where: { id }, data: { activo: !experto.activo } });
-  revalidatePath("/admin/expertos");
 }
 
 export async function guardarPublicacion(
@@ -225,10 +235,15 @@ export async function guardarPublicacion(
     const publicacion = id
       ? await db.publicacion.update({ where: { id }, data })
       : await db.publicacion.create({ data });
-    revalidatePath("/admin/observatorio");
-    revalidatePath("/observatorio");
-    revalidatePath(`/observatorio/${publicacion.slug}`);
-    redirect(`/admin/observatorio/${publicacion.id}?guardado=1`);
+    // Se devuelve el estado en lugar de redirigir: combinar redirect()
+    // con useActionState dejaba el boton en "Guardando..." de forma
+    // intermitente, aunque el registro ya estuviera escrito. El
+    // formulario fija la URL del nuevo registro con router.replace.
+    return {
+      exito: "Publicación guardada correctamente.",
+      id: publicacion.id,
+      revision: revisionGuardado(),
+    };
   } catch (error) {
     if (error && typeof error === "object" && "digest" in error) throw error;
     return errorPersistencia(error);
@@ -238,12 +253,9 @@ export async function guardarPublicacion(
 export async function alternarPublicacion(datos: FormData): Promise<void> {
   await requerirAdmin();
   const id = texto(datos, "id");
-  const publicacion = await db.publicacion.findUnique({ where: { id }, select: { publicada: true, slug: true } });
+  const publicacion = await db.publicacion.findUnique({ where: { id }, select: { publicada: true } });
   if (!publicacion) return;
   await db.publicacion.update({ where: { id }, data: { publicada: !publicacion.publicada } });
-  revalidatePath("/admin/observatorio");
-  revalidatePath("/observatorio");
-  revalidatePath(`/observatorio/${publicacion.slug}`);
 }
 
 export async function guardarPregunta(
@@ -285,10 +297,15 @@ export async function guardarPregunta(
     const pregunta = id
       ? await db.pregunta.update({ where: { id }, data })
       : await db.pregunta.create({ data });
-    revalidatePath("/admin/preguntas");
-    revalidatePath("/ruta-al-cargo");
-    revalidatePath("/simulacro");
-    redirect(`/admin/preguntas/${pregunta.id}?guardado=1`);
+    // Se devuelve el estado en lugar de redirigir: combinar redirect()
+    // con useActionState dejaba el boton en "Guardando..." de forma
+    // intermitente, aunque el registro ya estuviera escrito. El
+    // formulario fija la URL del nuevo registro con router.replace.
+    return {
+      exito: "Pregunta guardada correctamente.",
+      id: pregunta.id,
+      revision: revisionGuardado(),
+    };
   } catch (error) {
     if (error && typeof error === "object" && "digest" in error) throw error;
     return errorPersistencia(error);
@@ -301,9 +318,6 @@ export async function alternarPregunta(datos: FormData): Promise<void> {
   const pregunta = await db.pregunta.findUnique({ where: { id }, select: { activa: true } });
   if (!pregunta) return;
   await db.pregunta.update({ where: { id }, data: { activa: !pregunta.activa } });
-  revalidatePath("/admin/preguntas");
-  revalidatePath("/ruta-al-cargo");
-  revalidatePath("/simulacro");
 }
 
 export async function matricularUsuario(
@@ -320,7 +334,5 @@ export async function matricularUsuario(
   ]);
   if (!usuario || !programa) return { error: "El usuario o programa ya no existe." };
   await obtenerLms().matricular(userId, programaId, "admin");
-  revalidatePath("/admin");
-  revalidatePath("/admin/usuarios");
   return { exito: "Matrícula registrada correctamente." };
 }

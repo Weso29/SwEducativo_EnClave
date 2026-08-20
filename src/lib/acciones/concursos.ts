@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requerirUsuario } from "@/lib/auth/session";
 import { calificar, type RespuestaUsuario } from "@/lib/evaluacion";
@@ -78,9 +77,6 @@ export async function enviarDiagnostico(
     },
   });
 
-  revalidatePath("/panel");
-  revalidatePath("/ruta-al-cargo");
-
   return { ok: true, intentoId: intento.id };
 }
 
@@ -132,9 +128,6 @@ export async function enviarSimulacro(
       porCompetencia: JSON.stringify(resultado.porCompetencia),
     },
   });
-
-  revalidatePath("/panel");
-  revalidatePath("/simulacro");
 
   return { ok: true, intentoId: intento.id };
 }

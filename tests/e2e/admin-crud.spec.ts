@@ -1,8 +1,20 @@
 import { test, expect } from "@playwright/test";
 import { randomUUID } from "node:crypto";
-import { CUENTA_ADMIN, ingresar, salir } from "./ayudas";
+import { CUENTA_ADMIN, ingresar, limpiarRastroQA, salir } from "./ayudas";
 
 test.describe("Administración", () => {
+  // La prueba de CRUD escribe en la misma base que sirve la demo. Sin limpieza
+  // la publicacion "QA" queda como la mas reciente en la Home y en el
+  // Observatorio. El hook corre tambien cuando la prueba falla a mitad.
+  let sufijoQA: string | null = null;
+
+  test.afterEach(async () => {
+    if (sufijoQA) {
+      await limpiarRastroQA(sufijoQA);
+      sufijoQA = null;
+    }
+  });
+
   test("restringe el back office a cuentas administradoras", async ({ page }) => {
     await ingresar(page);
     await page.goto("/admin");
@@ -12,6 +24,7 @@ test.describe("Administración", () => {
 
   test("persiste creación y edición de programas y publicaciones", async ({ page }) => {
     const sufijo = randomUUID().slice(0, 8);
+    sufijoQA = sufijo;
     const slugPrograma = `qa-admin-programa-${sufijo}`;
     const slugPublicacion = `qa-admin-publicacion-${sufijo}`;
 
@@ -20,6 +33,10 @@ test.describe("Administración", () => {
 
     await page.goto("/admin/programas");
     await page.getByRole("link", { name: "Editar" }).first().click();
+    // Sin esperar la navegacion, #temario aun no existe y la asercion falla por
+    // elemento inexistente en vez de por el contenido.
+    await page.waitForURL(/\/admin\/programas\/[^/]+$/);
+    await expect(page.locator("#temario")).toBeVisible();
     await expect(page.locator("#temario")).not.toHaveValue(/\[object Object\]/);
 
     await page.goto("/admin/programas/nuevo");
@@ -33,11 +50,16 @@ test.describe("Administración", () => {
     await page.fill("#requisitos", "Ninguno");
     await page.fill("#dirigidoA", "Profesionales del derecho");
     await page.getByRole("button", { name: "Guardar programa" }).click();
+    await page.waitForURL((url) => Boolean(url.searchParams.get("revision")));
     await expect(page.getByText("Programa guardado correctamente.")).toBeVisible();
+    const revisionCreacion = new URL(page.url()).searchParams.get("revision");
 
     const tituloEditado = `Programa QA editado ${sufijo}`;
     await page.fill("#titulo", tituloEditado);
     await page.getByRole("button", { name: "Guardar programa" }).click();
+    await page.waitForURL(
+      (url) => url.searchParams.get("revision") !== revisionCreacion,
+    );
     await expect(page.getByText("Programa guardado correctamente.")).toBeVisible();
     await page.reload();
     await expect(page.locator("#titulo")).toHaveValue(tituloEditado);
@@ -58,6 +80,7 @@ test.describe("Administración", () => {
     await page.fill("#fuente", "ENCLAVE QA");
     await page.fill("#urlFuente", "https://www.enclaveasesorias.com/");
     await page.getByRole("button", { name: "Guardar publicación" }).click();
+    await page.waitForURL((url) => Boolean(url.searchParams.get("revision")));
     await expect(page.getByText("Publicación guardada correctamente.")).toBeVisible();
     await page.reload();
     await expect(page.locator("#slug")).toHaveValue(slugPublicacion);

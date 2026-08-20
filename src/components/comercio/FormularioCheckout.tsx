@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import {
   Aviso,
   Boton,
@@ -47,6 +47,10 @@ export function FormularioCheckout({
 }) {
   const [estado, accion, pendiente] = useActionState(procesarCompra, INICIAL);
   const [metodo, setMetodo] = useState<"tarjeta-demo" | "pse-demo">("tarjeta-demo");
+
+  useEffect(() => {
+    if (estado.destino) window.location.assign(estado.destino);
+  }, [estado.destino]);
 
   const destino = programa.tieneCurso
     ? `/curso/${programa.slug}`

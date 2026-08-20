@@ -40,7 +40,7 @@ npm run start
 - Concursos: `/ruta-al-cargo`, `/simulacro`
 - Conocimiento: `/justic-ia`, `/observatorio`
 - Certificados: `/certificados`, `/verificar/ENC-2026-A7F3D9`
-- Administracion minima: `/admin`
+- Administración de contenido y operación: `/admin`
 - Salud: `/api/salud`
 
 ## Pruebas
@@ -66,7 +66,7 @@ El journey comercial principal puede ejecutarse de forma aislada y repetida:
 npx playwright test tests/e2e/journey.spec.ts
 ```
 
-Las capturas de QA se guardan en `docs/screenshots/` mediante `npm run qa:visual`. No hay script de lint configurado en este prototipo; TypeScript, Vitest, Playwright y el build son las barreras automatizadas actuales.
+Las capturas finales para cliente se guardan en `docs/screenshots/client-review/`; el QA general se genera en `docs/screenshots/` mediante `npm run qa:visual`. No hay script de lint configurado en este prototipo; TypeScript, Vitest, Playwright y el build son las barreras automatizadas actuales.
 
 ## Integraciones
 
@@ -74,4 +74,4 @@ Las capturas de QA se guardan en `docs/screenshots/` mediante `npm run qa:visual
 - IA: `DemoAIProvider`; responde desde contenido seed y muestra fuentes internas. El adaptador Anthropic es opcional y no se usa sin credenciales.
 - LMS: `LocalLmsProvider`; Moodle integration pending - environment dependency. La interfaz existe, pero Moodle real no esta conectado ni fue simulado.
 
-Consulte [docs/DEMO.md](docs/DEMO.md), [docs/PROTOTYPE_STATUS.md](docs/PROTOTYPE_STATUS.md) y [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Consulte [docs/DEMO.md](docs/DEMO.md), [docs/PROTOTYPE_STATUS.md](docs/PROTOTYPE_STATUS.md), [docs/BRANDING.md](docs/BRANDING.md) y [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

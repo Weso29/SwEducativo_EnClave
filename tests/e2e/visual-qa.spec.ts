@@ -77,7 +77,11 @@ test.describe("QA visual - escritorio", () => {
     await capturar(page, "11-ipc-resultado-escritorio");
 
     await page.goto("/ruta-al-cargo/diagnostico/juez-municipal");
-    await expect(page.getByText("Pregunta 1 de")).toBeVisible();
+    if (new URL(page.url()).pathname === "/ingresar") {
+      await ingresar(page);
+      await page.goto("/ruta-al-cargo/diagnostico/juez-municipal");
+    }
+    await expect(page.getByText(/Pregunta 1 de/)).toBeVisible();
     await capturar(page, "11b-diagnostico-escritorio");
 
     await page.goto("/simulacro");
@@ -101,7 +105,9 @@ test.describe("QA visual - escritorio", () => {
     await capturar(page, "16-certificados-escritorio");
 
     await page.goto("/certificados/ENC-2026-A7F3D9");
-    await expect(page.getByText("Certificado de participación")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Certificado de participación" }),
+    ).toBeVisible();
     await capturar(page, "16b-certificado-diploma-escritorio");
 
     await page.goto("/verificar/ENC-2026-A7F3D9");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import {
   guardarExperto,
   guardarPregunta,
@@ -13,6 +13,24 @@ import { parseJSON } from "@/lib/utils";
 import { AreaTexto, Aviso, Boton, Campo, Entrada, Seleccion, Tarjeta } from "@/components/ui";
 
 const INICIAL: EstadoAdmin = {};
+
+/**
+ * Tras GUARDAR, la accion devuelve el id y una revision unica. Se abre el
+ * detalle con navegación completa para recargar los datos persistidos sin
+ * depender del redirect interno de RSC.
+ */
+function useAbrirRegistroGuardado(seccion: string, estado: EstadoAdmin) {
+  useEffect(() => {
+    if (estado.id && estado.revision) {
+      // Se navega con ?guardado=1 porque el remontaje del formulario
+      // descarta el estado de useActionState: la confirmacion la pinta
+      // la pagina de detalle a partir de la query.
+      window.location.replace(
+        `/admin/${seccion}/${estado.id}?guardado=1&revision=${encodeURIComponent(estado.revision)}`,
+      );
+    }
+  }, [estado.id, estado.revision, seccion]);
+}
 
 function Respuesta({ estado }: { estado: EstadoAdmin }) {
   if (estado.error) return <Aviso tono="peligro">{estado.error}</Aviso>;
@@ -93,6 +111,7 @@ export function FormularioPrograma({
   expertos: { id: string; nombre: string; activo: boolean }[];
 }) {
   const [estado, accion, pendiente] = useActionState(guardarPrograma, INICIAL);
+  useAbrirRegistroGuardado("programas", estado);
   const nuevo = !programa;
 
   return (
@@ -208,6 +227,7 @@ export type ExpertoFormulario = {
 
 export function FormularioExperto({ experto }: { experto?: ExpertoFormulario }) {
   const [estado, accion, pendiente] = useActionState(guardarExperto, INICIAL);
+  useAbrirRegistroGuardado("expertos", estado);
   return (
     <form action={accion} className="space-y-6" data-testid="form-experto">
       {experto ? <input type="hidden" name="id" value={experto.id} /> : null}
@@ -238,6 +258,7 @@ export type PublicacionFormulario = {
 
 export function FormularioPublicacion({ publicacion }: { publicacion?: PublicacionFormulario }) {
   const [estado, accion, pendiente] = useActionState(guardarPublicacion, INICIAL);
+  useAbrirRegistroGuardado("observatorio", estado);
   return (
     <form action={accion} className="space-y-6" data-testid="form-publicacion">
       {publicacion ? <input type="hidden" name="id" value={publicacion.id} /> : null}
@@ -276,6 +297,7 @@ export function FormularioPregunta({
   cargos: { id: string; nombre: string; convocatoria: { entidad: { nombre: string } } }[];
 }) {
   const [estado, accion, pendiente] = useActionState(guardarPregunta, INICIAL);
+  useAbrirRegistroGuardado("preguntas", estado);
   const opciones = parseJSON<{ id: string; texto: string }[]>(pregunta?.opciones, []);
   const opcion = (id: string) => opciones.find((item) => item.id === id)?.texto ?? "";
   return (

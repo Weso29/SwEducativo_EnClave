@@ -30,3 +30,26 @@ export async function salir(page: Page) {
   await page.getByRole("button", { name: "Cerrar sesion" }).click();
   await page.waitForURL("**/");
 }
+
+/**
+ * Borra los registros que dejan las pruebas de back office.
+ *
+ * El administrador todavia no tiene accion de eliminar en la interfaz, asi que
+ * la limpieza se hace contra la base. Sin esto, cada ejecucion deja una
+ * publicacion "QA" que aparece como la mas reciente en la Home y en el
+ * Observatorio, y ensucia la demo comercial.
+ */
+export async function limpiarRastroQA(sufijo: string) {
+  const { PrismaClient } = await import("@prisma/client");
+  const db = new PrismaClient();
+  try {
+    await db.publicacion.deleteMany({
+      where: { slug: { contains: `qa-admin-publicacion-${sufijo}` } },
+    });
+    await db.programa.deleteMany({
+      where: { slug: { contains: `qa-admin-programa-${sufijo}` } },
+    });
+  } finally {
+    await db.$disconnect();
+  }
+}

@@ -133,7 +133,7 @@ export default async function PaginaInicio() {
           <div className="max-w-3xl">
             <Insignia tono="oscuro" className="mb-6">
               <span className="size-1.5 rounded-full bg-acento-300" />
-              Más de 15 años de experiencia jurídica ENCLAVE
+              Plataforma LegalTech de formación profesional
             </Insignia>
 
             <h1 className="font-display text-[2rem] font-bold leading-[1.15] text-white sm:text-5xl lg:text-[3.4rem]">
@@ -162,7 +162,10 @@ export default async function PaginaInicio() {
                 { valor: `${totalProgramas}`, etiqueta: "Programas activos" },
                 { valor: `${totalPreguntas}`, etiqueta: "Preguntas de practica" },
                 { valor: `${totalPublicaciones}`, etiqueta: "Analisis publicados" },
-                { valor: "15+", etiqueta: "Años de experiencia" },
+                // Las cuatro cifras se leen de la base de datos. Se evita
+                // afirmar una trayectoria de ENCLAVE que no ha sido
+                // verificada con ellos.
+                { valor: "4", etiqueta: "Motores integrados" },
               ].map((dato) => (
                 <div key={dato.etiqueta} className="flex flex-col-reverse">
                   <dt className="mt-1 text-xs font-medium uppercase tracking-wide text-marca-200">

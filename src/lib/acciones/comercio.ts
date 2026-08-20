@@ -1,7 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { requerirUsuario } from "@/lib/auth/session";
 import { obtenerLms } from "@/lib/lms";
@@ -9,6 +7,7 @@ import { generarReferencia, obtenerProveedorPago } from "@/lib/pagos";
 
 export type EstadoCheckout = {
   error?: string;
+  destino?: string;
 };
 
 /**
@@ -44,7 +43,7 @@ export async function procesarCompra(
       programa.id,
       programa.gratuito ? "gratuito" : "checkout",
     );
-    redirect(`/checkout/confirmacion/${ordenExistente.referencia}`);
+    return { destino: `/checkout/confirmacion/${ordenExistente.referencia}` };
   }
 
   if (await lms.estaMatriculado(usuario.id, programa.id)) {
@@ -94,12 +93,7 @@ export async function procesarCompra(
     programa.gratuito ? "gratuito" : "checkout",
   );
 
-  revalidatePath("/panel");
-  revalidatePath("/mis-programas");
-  revalidatePath(`/programas/${programaSlug}`);
-  revalidatePath(`/checkout/confirmacion/${orden.referencia}`);
-
-  // POST/redirect/GET: la confirmacion queda respaldada por la orden y puede
-  // recargarse o abrirse directamente sin depender del estado de React.
-  redirect(`/checkout/confirmacion/${orden.referencia}`);
+  // La confirmacion queda respaldada por la orden. El cliente abre esta ruta
+  // con una navegacion completa para no depender del redirect interno de RSC.
+  return { destino: `/checkout/confirmacion/${orden.referencia}` };
 }

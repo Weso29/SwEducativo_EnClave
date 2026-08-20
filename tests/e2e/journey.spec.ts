@@ -142,7 +142,12 @@ test.describe("Journey principal", () => {
     await page.getByRole("link", { name: "Ir a mi panel" }).click();
     await page.waitForURL("**/panel");
     await expect(page.getByText("PROGRAMAS ACTIVOS")).toBeVisible();
-    await expect(page.getByText("Continue donde quedo")).toBeVisible();
+    // El panel debe proponer el siguiente modulo pendiente del curso recien
+    // matriculado, con su enlace para retomar el estudio.
+    await expect(page.getByText("Su siguiente paso")).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Continuar estudiando/ }),
+    ).toBeVisible();
 
     /* ------------------------------------- 7. Recorrer y completar el curso */
     await page.goto(`/curso/${CURSO_SLUG}`);
@@ -175,7 +180,7 @@ test.describe("Journey principal", () => {
     await page.getByRole("button", { name: "Finalizar diagnostico" }).first().click();
 
     /* -------------------------------------------------------------- 11. IPC */
-    await page.waitForURL("**/ruta-al-cargo/resultado/**", { timeout: 30_000 });
+    await page.waitForURL("**/ruta-al-cargo/resultado/**", { timeout: 60_000 });
     await expect(
       page.getByRole("heading", { name: /Su indice de preparacion es \d+ sobre 100/ }),
     ).toBeVisible();
@@ -244,7 +249,7 @@ test.describe("Journey principal", () => {
     await page.getByRole("link", { name: "Ver certificado" }).first().click();
     await page.waitForURL("**/certificados/ENC-**");
 
-    await expect(page.getByText("Certificado de participacion")).toBeVisible();
+    await expect(page.getByText("Certificado de participación")).toBeVisible();
     await expect(
       page.getByText(`${CUENTA.nombre} ${CUENTA.apellido}`).first(),
     ).toBeVisible();

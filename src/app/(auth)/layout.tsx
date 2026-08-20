@@ -40,7 +40,7 @@ export default function LayoutAuth({
         </div>
 
         <p className="text-xs leading-relaxed text-marca-300">
-          Más de 15 años de experiencia jurídica, ahora en una experiencia digital de formación.
+          Prototipo funcional. La identidad visual se ajustará al manual de marca definitivo.
         </p>
       </aside>
 

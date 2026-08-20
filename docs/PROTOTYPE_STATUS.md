@@ -35,7 +35,15 @@ de pantallas:
 
 ## P1
 
-Ninguno conocido para revisión local con cliente.
+- **Tildes inconsistentes en la interfaz.** El diploma, la marca y parte de la
+  Home están correctamente acentuados, pero buena parte del chrome de la
+  aplicación no lo está («Certificacion», «Cerrar sesion», «Pagina de
+  verificacion»), igual que el contenido semilla. Son ~365 apariciones. Se
+  intentó una corrección automática y se descartó: la regla depende del
+  contexto («practica/práctica», «publica/pública» también son formas
+  verbales) y una pasada ciega llegó a renombrar una propiedad de TypeScript.
+  Requiere una revisión de textos deliberada, idealmente junto con el
+  contenido definitivo que apruebe ENCLAVE. No afecta a ninguna función.
 
 ## P2
 

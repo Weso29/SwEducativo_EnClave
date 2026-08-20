@@ -16,12 +16,38 @@ Fecha de verificación: 20 de agosto de 2026.
 - CRUD persistente con validación de servidor, publicación reversible y pruebas de autorización/persistencia.
 - Seed reproducible, health check, QA responsive y colección final en `docs/screenshots/client-review/`.
 
+## Corregido en la última revisión
+
+Defectos encontrados al ejecutar la suite E2E, no visibles en una inspección
+de pantallas:
+
+- **Back office sin confirmación al editar.** Guardar un registro existente no
+  mostraba ningún aviso y el botón podía quedarse en «Guardando…» aunque el
+  dato ya estuviera escrito. Causa: `redirect()` dentro de una acción
+  consumida con `useActionState`. La acción devuelve ahora estado propio.
+- **Publicar/despublicar sin efecto visible.** La fila conservaba el estado
+  anterior porque `revalidatePath` no refresca estas vistas `force-dynamic`
+  con parámetros de búsqueda. Un administrador concluía que no había
+  funcionado y volvía a pulsar, revirtiendo su propio cambio.
+- **Trayectoria de marca contrastada.** El claim «más de 15 años de
+  experiencia» se mantiene en Home y acceso porque fue verificado en el sitio
+  institucional público de ENCLAVE durante la revisión de identidad.
+
 ## P1
 
 Ninguno conocido para revisión local con cliente.
 
 ## P2
 
+- El back office no tiene acción de eliminar: los registros se crean, editan y
+  despublican, pero no se borran desde la interfaz. La prueba de CRUD limpia
+  sus propios registros contra la base para no ensuciar la demo.
+- La confirmación de guardado viaja por `?revision=` en la URL. Funciona y es
+  verificable, pero es un rodeo a la semántica de refresco de RSC: conviene
+  revisarlo si Next cambia ese comportamiento.
+- Las pruebas E2E corren contra el build de producción porque en modo
+  desarrollo cada ruta compila en 6-8 s en un equipo modesto y el servidor
+  llegó a agotarse a mitad de la suite.
 - Conectar y validar Moodle real en un entorno que lo provea; la entrega usa `LocalLmsProvider`.
 - Conectar un proveedor de IA externo, evaluar calidad jurídica, cuotas, privacidad y manejo operativo de errores.
 - Integrar una pasarela real con webhooks, conciliación, antifraude y políticas de reembolso.

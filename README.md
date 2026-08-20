@@ -72,6 +72,6 @@ Las capturas finales para cliente se guardan en `docs/screenshots/client-review/
 
 - Pagos: `DemoPaymentProvider`; persiste orden y matricula, pero no mueve dinero.
 - IA: `DemoAIProvider`; responde desde contenido seed y muestra fuentes internas. El adaptador Anthropic es opcional y no se usa sin credenciales.
-- LMS: `LocalLmsProvider`; Moodle integration pending - environment dependency. La interfaz existe, pero Moodle real no esta conectado ni fue simulado.
+- LMS: `LocalLmsProvider`. La interfaz `LmsProvider` existe y `MoodleLmsProvider` implementa su contrato, pero Moodle real no esta conectado: este equipo no tiene Docker ni PHP disponibles. Ver `docs/ARCHITECTURE.md`.
 
 Consulte [docs/DEMO.md](docs/DEMO.md), [docs/PROTOTYPE_STATUS.md](docs/PROTOTYPE_STATUS.md), [docs/BRANDING.md](docs/BRANDING.md) y [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

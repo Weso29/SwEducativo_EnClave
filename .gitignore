@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+*.log
+.env
+.env.local
+prisma/dev.db
+prisma/dev.db-journal
+test-results/
+playwright-report/
+docs/screenshots/*.png.tmp
+.DS_Store
+Thumbs.db
+tsconfig.tsbuildinfo
+next-env.d.ts

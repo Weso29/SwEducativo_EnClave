@@ -1,0 +1,42 @@
+{
+  "name": "enclave-formacion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma de Formacion Virtual ENCLAVE - prototipo funcional",
+  "scripts": {
+    "setup": "npm install && npm run db:reset",
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "db:generate": "prisma generate",
+    "db:reset": "prisma db push --skip-generate && npm run seed",
+    "seed": "tsx --tsconfig tsconfig.seed.json prisma/seed.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run && playwright test",
+    "qa:visual": "playwright test tests/e2e/visual-qa.spec.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1",
+    "clsx": "^2.1.1",
+    "jose": "^5.9.6",
+    "next": "^15.1.6",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.7",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "prisma": "^6.2.1",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

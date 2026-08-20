@@ -1,0 +1,387 @@
+// ---------------------------------------------------------------------------
+// ENCLAVE Formacion - modelo de datos del prototipo
+// SQLite mantiene el arranque en un solo comando; la forma del dominio es
+// portable a PostgreSQL sin cambios estructurales.
+// ---------------------------------------------------------------------------
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// --------------------------------- Identidad -------------------------------
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  nombre       String
+  apellido     String
+  rol          String   @default("estudiante")
+  telefono     String?
+  ciudad       String?
+  profesion    String?
+  bio          String?
+  avatarColor  String   @default("azul")
+  creadoEn     DateTime @default(now())
+
+  notificarNovedades Boolean @default(true)
+  notificarProgreso  Boolean @default(true)
+
+  sesiones       Session[]
+  matriculas     Matricula[]
+  progreso       ProgresoItem[]
+  diagnosticos   IntentoDiagnostico[]
+  simulacros     IntentoSimulacro[]
+  certificados   Certificado[]
+  guardados      PublicacionGuardada[]
+  conversaciones Conversacion[]
+  ordenes        Orden[]
+}
+
+model Session {
+  id       String   @id @default(cuid())
+  token    String   @unique
+  userId   String
+  expiraEn DateTime
+  creadoEn DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model TokenRecuperacion {
+  id       String   @id @default(cuid())
+  email    String
+  codigo   String
+  expiraEn DateTime
+  usado    Boolean  @default(false)
+  creadoEn DateTime @default(now())
+
+  @@index([email])
+}
+
+// --------------------------------- Catalogo --------------------------------
+
+model Experto {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  nombre    String
+  titulo    String
+  bio       String
+  areas     String
+  iniciales String
+  programas Programa[]
+}
+
+model Programa {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  titulo          String
+  resumen         String
+  descripcion     String
+  tipo            String
+  area            String
+  modalidad       String
+  nivel           String
+  intensidad      Int
+  duracionSemanas Int
+  precioCOP       Int      @default(0)
+  gratuito        Boolean  @default(false)
+  destacado       Boolean  @default(false)
+  imagenTono      String   @default("indigo")
+  temario         String
+  resultados      String
+  requisitos      String
+  dirigidoA       String
+  certificaHoras  Int      @default(0)
+  publicado       Boolean  @default(true)
+  creadoEn        DateTime @default(now())
+
+  expertoId String
+  experto   Experto @relation(fields: [expertoId], references: [id])
+
+  curso        Curso?
+  matriculas   Matricula[]
+  certificados Certificado[]
+  ordenes      Orden[]
+
+  @@index([tipo])
+  @@index([area])
+}
+
+// ----------------------------- Motor academico -----------------------------
+// El contenido vive detras de LmsProvider (src/lib/lms). El modelo local
+// replica la forma de un curso Moodle: curso -> secciones -> modulos.
+
+model Curso {
+  id           String    @id @default(cuid())
+  programaId   String    @unique
+  programa     Programa  @relation(fields: [programaId], references: [id], onDelete: Cascade)
+  bienvenida   String
+  objetivos    String
+  lmsExternoId String?
+  secciones    Seccion[]
+}
+
+model Seccion {
+  id      String      @id @default(cuid())
+  cursoId String
+  curso   Curso       @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+  titulo  String
+  resumen String
+  orden   Int
+  items   ItemCurso[]
+
+  @@index([cursoId])
+}
+
+model ItemCurso {
+  id          String  @id @default(cuid())
+  seccionId   String
+  seccion     Seccion @relation(fields: [seccionId], references: [id], onDelete: Cascade)
+  slug        String  @unique
+  titulo      String
+  tipo        String
+  duracionMin Int     @default(10)
+  orden       Int
+  contenido   String
+  obligatorio Boolean @default(true)
+
+  progreso ProgresoItem[]
+
+  @@index([seccionId])
+}
+
+model Matricula {
+  id           String    @id @default(cuid())
+  userId       String
+  programaId   String
+  estado       String    @default("activa")
+  origen       String    @default("checkout")
+  progresoPct  Int       @default(0)
+  creadoEn     DateTime  @default(now())
+  completadoEn DateTime?
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  programa Programa @relation(fields: [programaId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, programaId])
+  @@index([userId])
+}
+
+model ProgresoItem {
+  id            String   @id @default(cuid())
+  userId        String
+  itemId        String
+  completado    Boolean  @default(false)
+  puntaje       Int?
+  actualizadoEn DateTime @default(now())
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item ItemCurso @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemId])
+  @@index([userId])
+}
+
+// ------------------------------ Ruta al Cargo ------------------------------
+
+model Entidad {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  nombre        String
+  sector        String
+  descripcion   String
+  convocatorias Convocatoria[]
+}
+
+model Convocatoria {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  nombre      String
+  entidadId   String
+  entidad     Entidad  @relation(fields: [entidadId], references: [id], onDelete: Cascade)
+  estado      String   @default("abierta")
+  descripcion String
+  fechaCierre DateTime
+  vacantes    Int
+  cargos      Cargo[]
+}
+
+model Cargo {
+  id             String       @id @default(cuid())
+  slug           String       @unique
+  nombre         String
+  convocatoriaId String
+  convocatoria   Convocatoria @relation(fields: [convocatoriaId], references: [id], onDelete: Cascade)
+  grado          String
+  salarioCOP     Int
+  vacantes       Int
+  perfil         String
+  competencias   String
+
+  preguntas    Pregunta[]
+  diagnosticos IntentoDiagnostico[]
+  simulacros   IntentoSimulacro[]
+}
+
+model Pregunta {
+  id          String @id @default(cuid())
+  cargoId     String
+  cargo       Cargo  @relation(fields: [cargoId], references: [id], onDelete: Cascade)
+  uso         String
+  competencia String
+  enunciado   String
+  opciones    String
+  respuesta   String
+  explicacion String
+  dificultad  String @default("media")
+  fuenteDemo  String @default("Contenido de demostracion ENCLAVE")
+
+  @@index([cargoId])
+}
+
+model IntentoDiagnostico {
+  id             String   @id @default(cuid())
+  userId         String
+  cargoId        String
+  respuestas     String
+  puntaje        Int
+  ipc            Int
+  porCompetencia String
+  creadoEn       DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cargo Cargo @relation(fields: [cargoId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model IntentoSimulacro {
+  id             String   @id @default(cuid())
+  userId         String
+  cargoId        String
+  respuestas     String
+  puntaje        Int
+  correctas      Int
+  total          Int
+  segundosUsados Int
+  porCompetencia String
+  estado         String   @default("finalizado")
+  creadoEn       DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cargo Cargo @relation(fields: [cargoId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ----------------------------- Observatorio --------------------------------
+
+model Publicacion {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  titulo      String
+  resumen     String
+  cuerpo      String
+  categoria   String
+  etiquetas   String
+  fuente      String
+  esDemo      Boolean  @default(true)
+  destacada   Boolean  @default(false)
+  publicadoEn DateTime
+  creadoEn    DateTime @default(now())
+
+  guardados PublicacionGuardada[]
+
+  @@index([categoria])
+}
+
+model PublicacionGuardada {
+  id            String   @id @default(cuid())
+  userId        String
+  publicacionId String
+  creadoEn      DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  publicacion Publicacion @relation(fields: [publicacionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, publicacionId])
+}
+
+// -------------------------------- Justic-IA --------------------------------
+
+model Conversacion {
+  id       String    @id @default(cuid())
+  userId   String
+  titulo   String
+  creadoEn DateTime  @default(now())
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mensajes Mensaje[]
+
+  @@index([userId])
+}
+
+model Mensaje {
+  id             String       @id @default(cuid())
+  conversacionId String
+  conversacion   Conversacion @relation(fields: [conversacionId], references: [id], onDelete: Cascade)
+  rol            String
+  contenido      String
+  fuentes        String       @default("[]")
+  creadoEn       DateTime     @default(now())
+
+  @@index([conversacionId])
+}
+
+// Base de conocimiento del modo demo: fragmentos recuperables con fuente.
+model FragmentoConocimiento {
+  id         String @id @default(cuid())
+  titulo     String
+  referencia String
+  tipo       String
+  palabras   String
+  contenido  String
+}
+
+// -------------------------------- Comercio ---------------------------------
+
+model Orden {
+  id         String    @id @default(cuid())
+  referencia String    @unique
+  userId     String
+  programaId String
+  montoCOP   Int
+  estado     String    @default("pendiente")
+  proveedor  String    @default("demo")
+  creadoEn   DateTime  @default(now())
+  pagadoEn   DateTime?
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  programa Programa @relation(fields: [programaId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ------------------------------ Certificacion ------------------------------
+
+model Certificado {
+  id                 String   @id @default(cuid())
+  codigo             String   @unique
+  userId             String
+  programaId         String
+  horas              Int
+  emitidoEn          DateTime @default(now())
+  nombreParticipante String
+  nombrePrograma     String
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  programa Programa @relation(fields: [programaId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
